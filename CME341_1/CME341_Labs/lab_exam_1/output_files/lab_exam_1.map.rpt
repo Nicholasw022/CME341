@@ -1,0 +1,956 @@
+Analysis & Synthesis report for lab_exam_1
+Wed Oct 14 18:06:36 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Source assignments for BCD_exam:exam_1
+ 11. Source assignments for sequential_B_to_BCD_converter:sbcd1
+ 12. Port Connectivity Checks: "sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1000"
+ 13. Port Connectivity Checks: "sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1"
+ 14. Port Connectivity Checks: "sequential_B_to_BCD_converter:sbcd1"
+ 15. Post-Synthesis Netlist Statistics for Top Partition
+ 16. Elapsed Time Per Partition
+ 17. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                             ;
++------------------------------------+-----------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Oct 14 18:06:36 2026               ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Standard Edition ;
+; Revision Name                      ; lab_exam_1                                          ;
+; Top-level Entity Name              ; BCD_Lab_Exam                                        ;
+; Family                             ; Cyclone IV E                                        ;
+; Total logic elements               ; 942                                                 ;
+;     Total combinational functions  ; 806                                                 ;
+;     Dedicated logic registers      ; 367                                                 ;
+; Total registers                    ; 367                                                 ;
+; Total pins                         ; 93                                                  ;
+; Total virtual pins                 ; 0                                                   ;
+; Total memory bits                  ; 0                                                   ;
+; Embedded Multiplier 9-bit elements ; 0                                                   ;
+; Total PLLs                         ; 0                                                   ;
++------------------------------------+-----------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                            ; BCD_Lab_Exam       ; lab_exam_1         ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-8         ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                      ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                  ; Library ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------------+---------+
+; basic_BCD_counter.v              ; yes             ; User Verilog HDL File        ; /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/basic_BCD_counter.v             ;         ;
+; sequential_B_to_BCD_converter.v  ; yes             ; User Verilog HDL File        ; /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/sequential_B_to_BCD_converter.v ;         ;
+; BCD_counter.v                    ; yes             ; User Verilog HDL File        ; /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_counter.v                   ;         ;
+; hex_display_driver.v             ; yes             ; User Verilog HDL File        ; /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/hex_display_driver.v            ;         ;
+; BCD_exam.qxp                     ; yes             ; User File                    ; /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_exam.qxp                    ;         ;
+; BCD_Lab_Exam.sv                  ; yes             ; User SystemVerilog HDL File  ; /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv                 ;         ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 942            ;
+;                                             ;                ;
+; Total combinational functions               ; 806            ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 568            ;
+;     -- 3 input functions                    ; 80             ;
+;     -- <=2 input functions                  ; 158            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 701            ;
+;     -- arithmetic mode                      ; 105            ;
+;                                             ;                ;
+; Total registers                             ; 367            ;
+;     -- Dedicated logic registers            ; 367            ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 93             ;
+;                                             ;                ;
+; Embedded Multiplier 9-bit elements          ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_27~input ;
+; Maximum fan-out                             ; 314            ;
+; Total fan-out                               ; 3972           ;
+; Average fan-out                             ; 2.92           ;
++---------------------------------------------+----------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                       ;
++-----------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------------------------------------------+------------------------------------+--------------+
+; Compilation Hierarchy Node                          ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                  ; Entity Name                        ; Library Name ;
++-----------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------------------------------------------+------------------------------------+--------------+
+; |BCD_Lab_Exam                                       ; 806 (2)             ; 367 (0)                   ; 0           ; 0            ; 0       ; 0         ; 93   ; 0            ; |BCD_Lab_Exam                                                                                                        ; BCD_Lab_Exam                       ; work         ;
+;    |BCD_exam:exam_1|                                ; 729 (311)           ; 315 (101)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1                                                                                        ; BCD_exam                           ; work         ;
+;       |HEXDisplayDriver:score_driver|               ; 15 (15)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|HEXDisplayDriver:score_driver                                                          ; HEXDisplayDriver                   ; work         ;
+;       |sequential_B_to_BCD_converter_adj:exam_BCD1| ; 82 (20)             ; 56 (40)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1                                            ; sequential_B_to_BCD_converter_adj  ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_0|           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|HEXDisplayDriverWithMask:HEX_0             ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_1|           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|HEXDisplayDriverWithMask:HEX_1             ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_2|           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|HEXDisplayDriverWithMask:HEX_2             ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_3|           ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|HEXDisplayDriverWithMask:HEX_3             ; HEXDisplayDriverWithMask           ; work         ;
+;          |basic_BCD_counter_adj:bcd1|               ; 7 (7)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|basic_BCD_counter_adj:bcd1                 ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd2|               ; 10 (10)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|basic_BCD_counter_adj:bcd2                 ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd3|               ; 8 (8)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|basic_BCD_counter_adj:bcd3                 ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd4|               ; 9 (9)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD1|basic_BCD_counter_adj:bcd4                 ; basic_BCD_counter_adj              ; work         ;
+;       |sequential_B_to_BCD_converter_adj:exam_BCD3| ; 122 (19)            ; 52 (36)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3                                            ; sequential_B_to_BCD_converter_adj  ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_0|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|HEXDisplayDriverWithMask:HEX_0             ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_1|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|HEXDisplayDriverWithMask:HEX_1             ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_2|           ; 12 (12)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|HEXDisplayDriverWithMask:HEX_2             ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_3|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|HEXDisplayDriverWithMask:HEX_3             ; HEXDisplayDriverWithMask           ; work         ;
+;          |basic_BCD_counter_adj:bcd1|               ; 16 (16)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|basic_BCD_counter_adj:bcd1                 ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd2|               ; 16 (16)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|basic_BCD_counter_adj:bcd2                 ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd3|               ; 14 (14)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|basic_BCD_counter_adj:bcd3                 ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd4|               ; 15 (15)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD3|basic_BCD_counter_adj:bcd4                 ; basic_BCD_counter_adj              ; work         ;
+;       |sequential_B_to_BCD_converter_adj:exam_BCD|  ; 121 (20)            ; 56 (40)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD                                             ; sequential_B_to_BCD_converter_adj  ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_0|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|HEXDisplayDriverWithMask:HEX_0              ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_1|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|HEXDisplayDriverWithMask:HEX_1              ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_2|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|HEXDisplayDriverWithMask:HEX_2              ; HEXDisplayDriverWithMask           ; work         ;
+;          |HEXDisplayDriverWithMask:HEX_3|           ; 10 (10)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|HEXDisplayDriverWithMask:HEX_3              ; HEXDisplayDriverWithMask           ; work         ;
+;          |basic_BCD_counter_adj:bcd1|               ; 16 (16)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|basic_BCD_counter_adj:bcd1                  ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd2|               ; 17 (17)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|basic_BCD_counter_adj:bcd2                  ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd3|               ; 13 (13)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|basic_BCD_counter_adj:bcd3                  ; basic_BCD_counter_adj              ; work         ;
+;          |basic_BCD_counter_adj:bcd4|               ; 15 (15)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_adj:exam_BCD|basic_BCD_counter_adj:bcd4                  ; basic_BCD_counter_adj              ; work         ;
+;       |sequential_B_to_BCD_converter_orig:lab_BCD|  ; 78 (16)             ; 50 (34)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD                                             ; sequential_B_to_BCD_converter_orig ; work         ;
+;          |HEXDisplayDriver:HEX_0|                   ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|HEXDisplayDriver:HEX_0                      ; HEXDisplayDriver                   ; work         ;
+;          |HEXDisplayDriver:HEX_1|                   ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|HEXDisplayDriver:HEX_1                      ; HEXDisplayDriver                   ; work         ;
+;          |HEXDisplayDriver:HEX_2|                   ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|HEXDisplayDriver:HEX_2                      ; HEXDisplayDriver                   ; work         ;
+;          |HEXDisplayDriver:HEX_3|                   ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|HEXDisplayDriver:HEX_3                      ; HEXDisplayDriver                   ; work         ;
+;          |basic_BCD_counter_orig:bcd1|              ; 7 (7)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|basic_BCD_counter_orig:bcd1                 ; basic_BCD_counter_orig             ; work         ;
+;          |basic_BCD_counter_orig:bcd2|              ; 10 (10)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|basic_BCD_counter_orig:bcd2                 ; basic_BCD_counter_orig             ; work         ;
+;          |basic_BCD_counter_orig:bcd3|              ; 8 (8)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|basic_BCD_counter_orig:bcd3                 ; basic_BCD_counter_orig             ; work         ;
+;          |basic_BCD_counter_orig:bcd4|              ; 9 (9)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|BCD_exam:exam_1|sequential_B_to_BCD_converter_orig:lab_BCD|basic_BCD_counter_orig:bcd4                 ; basic_BCD_counter_orig             ; work         ;
+;    |sequential_B_to_BCD_converter:sbcd1|            ; 75 (17)             ; 52 (36)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1                                                                    ; sequential_B_to_BCD_converter      ; work         ;
+;       |BCD_counter:BCD_counter_1|                   ; 30 (0)              ; 16 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1                                          ; BCD_counter                        ; work         ;
+;          |basic_BCD_counter:basic_BCD_counter_1000| ; 8 (8)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1000 ; basic_BCD_counter                  ; work         ;
+;          |basic_BCD_counter:basic_BCD_counter_100|  ; 10 (10)             ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_100  ; basic_BCD_counter                  ; work         ;
+;          |basic_BCD_counter:basic_BCD_counter_10|   ; 6 (6)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_10   ; basic_BCD_counter                  ; work         ;
+;          |basic_BCD_counter:basic_BCD_counter_1|    ; 6 (6)               ; 4 (4)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1    ; basic_BCD_counter                  ; work         ;
+;       |hex_display_driver:hex_display_0|            ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|hex_display_driver:hex_display_0                                   ; hex_display_driver                 ; work         ;
+;       |hex_display_driver:hex_display_1|            ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|hex_display_driver:hex_display_1                                   ; hex_display_driver                 ; work         ;
+;       |hex_display_driver:hex_display_2|            ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|hex_display_driver:hex_display_2                                   ; hex_display_driver                 ; work         ;
+;       |hex_display_driver:hex_display_3|            ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|hex_display_driver:hex_display_3                                   ; hex_display_driver                 ; work         ;
++-----------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------------------------------------------------------------------------------+------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 367   ;
+; Number of registers using Synchronous Clear  ; 102   ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 214   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------+
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1|BCD_count[2]    ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_10|BCD_count[0]   ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_100|BCD_count[0]  ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |BCD_Lab_Exam|sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1000|BCD_count[3] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for BCD_exam:exam_1                                                                                    ;
++--------------------------------------------------------------------------------+--------------------+------+--------------+
+; Assignment                                                                     ; Value              ; From ; To           ;
++--------------------------------------------------------------------------------+--------------------+------+--------------+
+; LOCATION                                                                       ; PIN_B14            ;      ; CLOCK_27     ;
+; LOCATION                                                                       ; PIN_G18            ;      ; HEX0[0]      ;
+; LOCATION                                                                       ; PIN_F22            ;      ; HEX0[1]      ;
+; LOCATION                                                                       ; PIN_E17            ;      ; HEX0[2]      ;
+; LOCATION                                                                       ; PIN_L26            ;      ; HEX0[3]      ;
+; LOCATION                                                                       ; PIN_L25            ;      ; HEX0[4]      ;
+; LOCATION                                                                       ; PIN_J22            ;      ; HEX0[5]      ;
+; LOCATION                                                                       ; PIN_H22            ;      ; HEX0[6]      ;
+; LOCATION                                                                       ; PIN_M24            ;      ; HEX1[0]      ;
+; LOCATION                                                                       ; PIN_Y22            ;      ; HEX1[1]      ;
+; LOCATION                                                                       ; PIN_W21            ;      ; HEX1[2]      ;
+; LOCATION                                                                       ; PIN_W22            ;      ; HEX1[3]      ;
+; LOCATION                                                                       ; PIN_W25            ;      ; HEX1[4]      ;
+; LOCATION                                                                       ; PIN_U23            ;      ; HEX1[5]      ;
+; LOCATION                                                                       ; PIN_U24            ;      ; HEX1[6]      ;
+; LOCATION                                                                       ; PIN_AA25           ;      ; HEX2[0]      ;
+; LOCATION                                                                       ; PIN_AA26           ;      ; HEX2[1]      ;
+; LOCATION                                                                       ; PIN_Y25            ;      ; HEX2[2]      ;
+; LOCATION                                                                       ; PIN_W26            ;      ; HEX2[3]      ;
+; LOCATION                                                                       ; PIN_Y26            ;      ; HEX2[4]      ;
+; LOCATION                                                                       ; PIN_W27            ;      ; HEX2[5]      ;
+; LOCATION                                                                       ; PIN_W28            ;      ; HEX2[6]      ;
+; LOCATION                                                                       ; PIN_V21            ;      ; HEX3[0]      ;
+; LOCATION                                                                       ; PIN_U21            ;      ; HEX3[1]      ;
+; LOCATION                                                                       ; PIN_AB20           ;      ; HEX3[2]      ;
+; LOCATION                                                                       ; PIN_AA21           ;      ; HEX3[3]      ;
+; LOCATION                                                                       ; PIN_AD24           ;      ; HEX3[4]      ;
+; LOCATION                                                                       ; PIN_AF23           ;      ; HEX3[5]      ;
+; LOCATION                                                                       ; PIN_Y19            ;      ; HEX3[6]      ;
+; LOCATION                                                                       ; PIN_AB19           ;      ; HEX4[0]      ;
+; LOCATION                                                                       ; PIN_AA19           ;      ; HEX4[1]      ;
+; LOCATION                                                                       ; PIN_AG21           ;      ; HEX4[2]      ;
+; LOCATION                                                                       ; PIN_AH21           ;      ; HEX4[3]      ;
+; LOCATION                                                                       ; PIN_AE19           ;      ; HEX4[4]      ;
+; LOCATION                                                                       ; PIN_AF19           ;      ; HEX4[5]      ;
+; LOCATION                                                                       ; PIN_AE18           ;      ; HEX4[6]      ;
+; LOCATION                                                                       ; PIN_AD18           ;      ; HEX5[0]      ;
+; LOCATION                                                                       ; PIN_AC18           ;      ; HEX5[1]      ;
+; LOCATION                                                                       ; PIN_AB18           ;      ; HEX5[2]      ;
+; LOCATION                                                                       ; PIN_AH19           ;      ; HEX5[3]      ;
+; LOCATION                                                                       ; PIN_AG19           ;      ; HEX5[4]      ;
+; LOCATION                                                                       ; PIN_AF18           ;      ; HEX5[5]      ;
+; LOCATION                                                                       ; PIN_AH18           ;      ; HEX5[6]      ;
+; LOCATION                                                                       ; PIN_AA17           ;      ; HEX6[0]      ;
+; LOCATION                                                                       ; PIN_AB16           ;      ; HEX6[1]      ;
+; LOCATION                                                                       ; PIN_AA16           ;      ; HEX6[2]      ;
+; LOCATION                                                                       ; PIN_AB17           ;      ; HEX6[3]      ;
+; LOCATION                                                                       ; PIN_AB15           ;      ; HEX6[4]      ;
+; LOCATION                                                                       ; PIN_AA15           ;      ; HEX6[5]      ;
+; LOCATION                                                                       ; PIN_AC17           ;      ; HEX6[6]      ;
+; LOCATION                                                                       ; PIN_AD17           ;      ; HEX7[0]      ;
+; LOCATION                                                                       ; PIN_AE17           ;      ; HEX7[1]      ;
+; LOCATION                                                                       ; PIN_AG17           ;      ; HEX7[2]      ;
+; LOCATION                                                                       ; PIN_AH17           ;      ; HEX7[3]      ;
+; LOCATION                                                                       ; PIN_AF17           ;      ; HEX7[4]      ;
+; LOCATION                                                                       ; PIN_AG18           ;      ; HEX7[5]      ;
+; LOCATION                                                                       ; PIN_AA14           ;      ; HEX7[6]      ;
+; LOCATION                                                                       ; PIN_M23            ;      ; KEY[0]       ;
+; LOCATION                                                                       ; PIN_M21            ;      ; KEY[1]       ;
+; LOCATION                                                                       ; PIN_N21            ;      ; KEY[2]       ;
+; LOCATION                                                                       ; PIN_R24            ;      ; KEY[3]       ;
+; LOCATION                                                                       ; PIN_E21            ;      ; LEDG[0]      ;
+; LOCATION                                                                       ; PIN_E22            ;      ; LEDG[1]      ;
+; LOCATION                                                                       ; PIN_E25            ;      ; LEDG[2]      ;
+; LOCATION                                                                       ; PIN_E24            ;      ; LEDG[3]      ;
+; LOCATION                                                                       ; PIN_H21            ;      ; LEDG[4]      ;
+; LOCATION                                                                       ; PIN_G20            ;      ; LEDG[5]      ;
+; LOCATION                                                                       ; PIN_G22            ;      ; LEDG[6]      ;
+; LOCATION                                                                       ; PIN_G21            ;      ; LEDG[7]      ;
+; LOCATION                                                                       ; PIN_F17            ;      ; LEDG[8]      ;
+; LOCATION                                                                       ; PIN_G19            ;      ; LEDR[0]      ;
+; LOCATION                                                                       ; PIN_J15            ;      ; LEDR[10]     ;
+; LOCATION                                                                       ; PIN_H16            ;      ; LEDR[11]     ;
+; LOCATION                                                                       ; PIN_J16            ;      ; LEDR[12]     ;
+; LOCATION                                                                       ; PIN_H17            ;      ; LEDR[13]     ;
+; LOCATION                                                                       ; PIN_F15            ;      ; LEDR[14]     ;
+; LOCATION                                                                       ; PIN_G15            ;      ; LEDR[15]     ;
+; LOCATION                                                                       ; PIN_G16            ;      ; LEDR[16]     ;
+; LOCATION                                                                       ; PIN_H15            ;      ; LEDR[17]     ;
+; LOCATION                                                                       ; PIN_F19            ;      ; LEDR[1]      ;
+; LOCATION                                                                       ; PIN_E19            ;      ; LEDR[2]      ;
+; LOCATION                                                                       ; PIN_F21            ;      ; LEDR[3]      ;
+; LOCATION                                                                       ; PIN_F18            ;      ; LEDR[4]      ;
+; LOCATION                                                                       ; PIN_E18            ;      ; LEDR[5]      ;
+; LOCATION                                                                       ; PIN_J19            ;      ; LEDR[6]      ;
+; LOCATION                                                                       ; PIN_H19            ;      ; LEDR[7]      ;
+; LOCATION                                                                       ; PIN_J17            ;      ; LEDR[8]      ;
+; LOCATION                                                                       ; PIN_G17            ;      ; LEDR[9]      ;
+; LOCATION                                                                       ; PIN_AB28           ;      ; SW[0]        ;
+; LOCATION                                                                       ; PIN_AC24           ;      ; SW[10]       ;
+; LOCATION                                                                       ; PIN_AB24           ;      ; SW[11]       ;
+; LOCATION                                                                       ; PIN_AB23           ;      ; SW[12]       ;
+; LOCATION                                                                       ; PIN_AA24           ;      ; SW[13]       ;
+; LOCATION                                                                       ; PIN_AA23           ;      ; SW[14]       ;
+; LOCATION                                                                       ; PIN_AA22           ;      ; SW[15]       ;
+; LOCATION                                                                       ; PIN_Y24            ;      ; SW[16]       ;
+; LOCATION                                                                       ; PIN_Y23            ;      ; SW[17]       ;
+; LOCATION                                                                       ; PIN_AC28           ;      ; SW[1]        ;
+; LOCATION                                                                       ; PIN_AC27           ;      ; SW[2]        ;
+; LOCATION                                                                       ; PIN_AD27           ;      ; SW[3]        ;
+; LOCATION                                                                       ; PIN_AB27           ;      ; SW[4]        ;
+; LOCATION                                                                       ; PIN_AC26           ;      ; SW[5]        ;
+; LOCATION                                                                       ; PIN_AD26           ;      ; SW[6]        ;
+; LOCATION                                                                       ; PIN_AB26           ;      ; SW[7]        ;
+; LOCATION                                                                       ; PIN_AC25           ;      ; SW[8]        ;
+; LOCATION                                                                       ; PIN_AB25           ;      ; SW[9]        ;
+; ENABLE_UNUSED_RX_CLOCK_WORKAROUND                                              ; OFF                ;      ;              ;
+; PRESERVE_UNUSED_XCVR_CHANNEL                                                   ; OFF                ;      ;              ;
+; ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP                                            ; OFF                ;      ;              ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH                                          ; 2                  ;      ;              ;
+; OPTIMIZE_POWER_DURING_SYNTHESIS                                                ; NORMAL COMPILATION ;      ;              ;
+; TXPMA_SLEW_RATE                                                                ; LOW                ;      ;              ;
+; ADCE_ENABLED                                                                   ; AUTO               ;      ;              ;
+; BLOCK_RAM_TO_MLAB_CELL_CONVERSION                                              ; ON                 ;      ;              ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_POWER_UP_CONDITIONS                              ; AUTO               ;      ;              ;
+; BLOCK_RAM_AND_MLAB_EQUIVALENT_PAUSED_READ_CAPABILITIES                         ; CARE               ;      ;              ;
+; OPTIMIZE_POWER_DURING_FITTING                                                  ; NORMAL COMPILATION ;      ;              ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA                                        ; OFF                ;      ;              ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC                                                 ; OFF                ;      ;              ;
+; PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION                                        ; OFF                ;      ;              ;
+; PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA                                ; OFF                ;      ;              ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING                                           ; OFF                ;      ;              ;
+; PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING                              ; OFF                ;      ;              ;
+; ENABLE_BENEFICIAL_SKEW_OPTIMIZATION                                            ; ON                 ;      ;              ;
+; FORM_DDR_CLUSTERING_CLIQUE                                                     ; OFF                ;      ;              ;
+; HYPER_RETIMER_FAST_FORWARD_ADD_PIPELINING_MAX                                  ; -1                 ;      ;              ;
+; HYPER_RETIMER_FAST_FORWARD_ASYNCH_CLEAR                                        ; AUTO               ;      ;              ;
+; HYPER_RETIMER_FAST_FORWARD_USER_PRESERVE_RESTRICTION                           ; AUTO               ;      ;              ;
+; HYPER_RETIMER_FAST_FORWARD_DSP_BLOCKS                                          ; ON                 ;      ;              ;
+; HYPER_RETIMER_FAST_FORWARD_RAM_BLOCKS                                          ; ON                 ;      ;              ;
+; POWER_REPORT_SIGNAL_ACTIVITY                                                   ; OFF                ;      ;              ;
+; POWER_REPORT_POWER_DISSIPATION                                                 ; OFF                ;      ;              ;
+; ARRIAIIGX_RX_CDR_LOCKUP_FIX_OVERRIDE                                           ; OFF                ;      ;              ;
+; MUX_RESTRUCTURE                                                                ; AUTO               ;      ;              ;
+; MLAB_ADD_TIMING_CONSTRAINTS_FOR_MIXED_PORT_FEED_THROUGH_MODE_SETTING_DONT_CARE ; OFF                ;      ;              ;
+; STATE_MACHINE_PROCESSING                                                       ; AUTO               ;      ;              ;
+; SAFE_STATE_MACHINE                                                             ; OFF                ;      ;              ;
+; IGNORE_VERILOG_INITIAL_CONSTRUCTS                                              ; OFF                ;      ;              ;
+; VERILOG_CONSTANT_LOOP_LIMIT                                                    ; 5000               ;      ;              ;
+; VERILOG_NON_CONSTANT_LOOP_LIMIT                                                ; 250                ;      ;              ;
+; INFER_RAMS_FROM_RAW_LOGIC                                                      ; ON                 ;      ;              ;
+; DSP_BLOCK_BALANCING                                                            ; AUTO               ;      ;              ;
+; NOT_GATE_PUSH_BACK                                                             ; ON                 ;      ;              ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; OFF                ;      ;              ;
+; REMOVE_DUPLICATE_REGISTERS                                                     ; ON                 ;      ;              ;
+; IGNORE_CARRY_BUFFERS                                                           ; OFF                ;      ;              ;
+; IGNORE_CASCADE_BUFFERS                                                         ; OFF                ;      ;              ;
+; IGNORE_GLOBAL_BUFFERS                                                          ; OFF                ;      ;              ;
+; IGNORE_ROW_GLOBAL_BUFFERS                                                      ; OFF                ;      ;              ;
+; IGNORE_LCELL_BUFFERS                                                           ; OFF                ;      ;              ;
+; MAX7000_IGNORE_LCELL_BUFFERS                                                   ; AUTO               ;      ;              ;
+; IGNORE_SOFT_BUFFERS                                                            ; ON                 ;      ;              ;
+; MAX7000_IGNORE_SOFT_BUFFERS                                                    ; OFF                ;      ;              ;
+; AUTO_GLOBAL_CLOCK_MAX                                                          ; ON                 ;      ;              ;
+; AUTO_GLOBAL_OE_MAX                                                             ; ON                 ;      ;              ;
+; MAX_AUTO_GLOBAL_REGISTER_CONTROLS                                              ; ON                 ;      ;              ;
+; AUTO_IMPLEMENT_IN_ROM                                                          ; OFF                ;      ;              ;
+; APEX20K_TECHNOLOGY_MAPPER                                                      ; LUT                ;      ;              ;
+; OPTIMIZATION_TECHNIQUE                                                         ; BALANCED           ;      ;              ;
+; STRATIXII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;              ;
+; CYCLONE_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;              ;
+; CYCLONEII_OPTIMIZATION_TECHNIQUE                                               ; BALANCED           ;      ;              ;
+; STRATIX_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;              ;
+; MAXII_OPTIMIZATION_TECHNIQUE                                                   ; BALANCED           ;      ;              ;
+; MAX7000_OPTIMIZATION_TECHNIQUE                                                 ; SPEED              ;      ;              ;
+; APEX20K_OPTIMIZATION_TECHNIQUE                                                 ; BALANCED           ;      ;              ;
+; MERCURY_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;              ;
+; FLEX6K_OPTIMIZATION_TECHNIQUE                                                  ; AREA               ;      ;              ;
+; FLEX10K_OPTIMIZATION_TECHNIQUE                                                 ; AREA               ;      ;              ;
+; ALLOW_XOR_GATE_USAGE                                                           ; ON                 ;      ;              ;
+; AUTO_LCELL_INSERTION                                                           ; ON                 ;      ;              ;
+; CARRY_CHAIN_LENGTH                                                             ; 48                 ;      ;              ;
+; FLEX6K_CARRY_CHAIN_LENGTH                                                      ; 32                 ;      ;              ;
+; FLEX10K_CARRY_CHAIN_LENGTH                                                     ; 32                 ;      ;              ;
+; MERCURY_CARRY_CHAIN_LENGTH                                                     ; 48                 ;      ;              ;
+; STRATIX_CARRY_CHAIN_LENGTH                                                     ; 70                 ;      ;              ;
+; STRATIXII_CARRY_CHAIN_LENGTH                                                   ; 70                 ;      ;              ;
+; CASCADE_CHAIN_LENGTH                                                           ; 2                  ;      ;              ;
+; PARALLEL_EXPANDER_CHAIN_LENGTH                                                 ; 16                 ;      ;              ;
+; MAX7000_PARALLEL_EXPANDER_CHAIN_LENGTH                                         ; 4                  ;      ;              ;
+; AUTO_CARRY_CHAINS                                                              ; ON                 ;      ;              ;
+; AUTO_CASCADE_CHAINS                                                            ; ON                 ;      ;              ;
+; AUTO_PARALLEL_EXPANDERS                                                        ; ON                 ;      ;              ;
+; AUTO_OPEN_DRAIN_PINS                                                           ; ON                 ;      ;              ;
+; AUTO_ROM_RECOGNITION                                                           ; ON                 ;      ;              ;
+; AUTO_RAM_RECOGNITION                                                           ; ON                 ;      ;              ;
+; AUTO_DSP_RECOGNITION                                                           ; ON                 ;      ;              ;
+; AUTO_SHIFT_REGISTER_RECOGNITION                                                ; AUTO               ;      ;              ;
+; ALLOW_SHIFT_REGISTER_MERGING_ACROSS_HIERARCHIES                                ; AUTO               ;      ;              ;
+; AUTO_CLOCK_ENABLE_RECOGNITION                                                  ; ON                 ;      ;              ;
+; STRICT_RAM_RECOGNITION                                                         ; OFF                ;      ;              ;
+; ALLOW_SYNCH_CTRL_USAGE                                                         ; ON                 ;      ;              ;
+; FORCE_SYNCH_CLEAR                                                              ; OFF                ;      ;              ;
+; AUTO_RAM_TO_LCELL_CONVERSION                                                   ; OFF                ;      ;              ;
+; AUTO_RESOURCE_SHARING                                                          ; OFF                ;      ;              ;
+; ALLOW_ANY_SHIFT_REGISTER_SIZE_FOR_RECOGNITION                                  ; OFF                ;      ;              ;
+; MAX7000_FANIN_PER_CELL                                                         ; 100                ;      ;              ;
+; SYNTH_TIMING_DRIVEN_SYNTHESIS                                                  ; ON                 ;      ;              ;
+; IGNORE_MAX_FANOUT_ASSIGNMENTS                                                  ; OFF                ;      ;              ;
+; USE_HIGH_SPEED_ADDER                                                           ; AUTO               ;      ;              ;
+; SYNTH_GATED_CLOCK_CONVERSION                                                   ; OFF                ;      ;              ;
+; BLOCK_DESIGN_NAMING                                                            ; AUTO               ;      ;              ;
+; SHIFT_REGISTER_RECOGNITION_ACLR_SIGNAL                                         ; ON                 ;      ;              ;
+; PRPOF_ID                                                                       ; OFF                ;      ;              ;
+; DISABLE_DSP_NEGATE_INFERENCING                                                 ; OFF                ;      ;              ;
+; AUTO_MERGE_PLLS                                                                ; ON                 ;      ;              ;
+; IGNORE_MODE_FOR_MERGE                                                          ; OFF                ;      ;              ;
+; PERIPHERY_TO_CORE_PLACEMENT_AND_ROUTING_OPTIMIZATION                           ; OFF                ;      ;              ;
+; SLOW_SLEW_RATE                                                                 ; OFF                ;      ;              ;
+; PCI_IO                                                                         ; OFF                ;      ;              ;
+; TURBO_BIT                                                                      ; ON                 ;      ;              ;
+; WEAK_PULL_UP_RESISTOR                                                          ; OFF                ;      ;              ;
+; ENABLE_BUS_HOLD_CIRCUITRY                                                      ; OFF                ;      ;              ;
+; AUTO_GLOBAL_MEMORY_CONTROLS                                                    ; OFF                ;      ;              ;
+; QII_AUTO_PACKED_REGISTERS                                                      ; AUTO               ;      ;              ;
+; AUTO_PACKED_REGISTERS_MAX                                                      ; AUTO               ;      ;              ;
+; NORMAL_LCELL_INSERT                                                            ; ON                 ;      ;              ;
+; CARRY_OUT_PINS_LCELL_INSERT                                                    ; ON                 ;      ;              ;
+; XSTL_INPUT_ALLOW_SE_BUFFER                                                     ; OFF                ;      ;              ;
+; TREAT_BIDIR_AS_OUTPUT                                                          ; OFF                ;      ;              ;
+; AUTO_TURBO_BIT                                                                 ; ON                 ;      ;              ;
+; AUTO_GLOBAL_CLOCK                                                              ; ON                 ;      ;              ;
+; AUTO_GLOBAL_OE                                                                 ; ON                 ;      ;              ;
+; AUTO_GLOBAL_REGISTER_CONTROLS                                                  ; ON                 ;      ;              ;
+; SYNCHRONIZER_IDENTIFICATION                                                    ; AUTO               ;      ;              ;
+; M144K_BLOCK_READ_CLOCK_DUTY_CYCLE_DEPENDENCY                                   ; OFF                ;      ;              ;
+; CLAMPING_DIODE                                                                 ; OFF                ;      ;              ;
+; IMPLEMENT_MLAB_IN_16_BIT_DEEP_MODE                                             ; OFF                ;      ;              ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; CLOCK_27     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[0]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[1]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[2]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[3]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[4]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[5]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX0[6]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[0]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[1]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[2]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[3]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[4]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[5]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX1[6]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[0]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[1]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[2]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[3]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[4]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[5]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX2[6]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX3[0]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; HEX3[1]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX3[2]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX3[3]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX3[4]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX3[5]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX3[6]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[0]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[1]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[2]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[3]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[4]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[5]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX4[6]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[0]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[1]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[2]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[3]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[4]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[5]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX5[6]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[0]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[1]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[2]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[3]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[4]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[5]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX6[6]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[0]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[1]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[2]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[3]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[4]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[5]      ;
+; IO_STANDARD                                                                    ; 3.3-V LVTTL        ;      ; HEX7[6]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; KEY[0]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; KEY[1]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; KEY[2]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; KEY[3]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[0]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[1]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[2]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[3]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[4]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[5]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[6]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[7]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDG[8]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[0]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[10]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[11]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[12]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[13]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[14]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[15]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[16]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[17]     ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[1]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[2]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[3]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[4]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[5]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[6]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[7]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[8]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; LEDR[9]      ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[0]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[10]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[11]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[12]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[13]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[14]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[15]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[16]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[17]       ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[1]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[2]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[3]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[4]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[5]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[6]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[7]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[8]        ;
+; IO_STANDARD                                                                    ; 2.5 V              ;      ; SW[9]        ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; off                ;      ; right_number ;
+; IGNORE_LCELL_BUFFERS                                                           ; off                ;      ; right_number ;
+; REMOVE_REDUNDANT_LOGIC_CELLS                                                   ; off                ;      ; right_number ;
+; IGNORE_LCELL_BUFFERS                                                           ; off                ;      ; right_number ;
++--------------------------------------------------------------------------------+--------------------+------+--------------+
+
+
++------------------------------------------------------------+
+; Source assignments for sequential_B_to_BCD_converter:sbcd1 ;
++------------------------------+-------+------+--------------+
+; Assignment                   ; Value ; From ; To           ;
++------------------------------+-------+------+--------------+
+; IGNORE_LCELL_BUFFERS         ; off   ; -    ; right_number ;
+; REMOVE_REDUNDANT_LOGIC_CELLS ; off   ; -    ; right_number ;
++------------------------------+-------+------+--------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1000" ;
++----------------------+--------+----------+-----------------------------------------------------------------------------------------+
+; Port                 ; Type   ; Severity ; Details                                                                                 ;
++----------------------+--------+----------+-----------------------------------------------------------------------------------------+
+; look_ahead_roll_over ; Output ; Info     ; Explicitly unconnected                                                                  ;
++----------------------+--------+----------+-----------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1" ;
++--------------+-------+----------+-----------------------------------------------------------------------------------------------+
+; Port         ; Type  ; Severity ; Details                                                                                       ;
++--------------+-------+----------+-----------------------------------------------------------------------------------------------+
+; count_enable ; Input ; Info     ; Stuck at VCC                                                                                  ;
++--------------+-------+----------+-----------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "sequential_B_to_BCD_converter:sbcd1"                                                                                                                                              ;
++------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                                                                                                                            ;
++------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; sw   ; Input ; Warning  ; Input port expression (12 bits) is wider than the input port (10 bits) it drives.  The 2 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; blackbox              ; 1                           ;
+;     BCD_exam:exam_1   ; 1                           ;
+; boundary_port         ; 93                          ;
+; cycloneiii_ff         ; 52                          ;
+;     ENA               ; 38                          ;
+;     SCLR              ; 10                          ;
+;     plain             ; 4                           ;
+; cycloneiii_lcell_comb ; 77                          ;
+;     arith             ; 9                           ;
+;         2 data inputs ; 9                           ;
+;     normal            ; 68                          ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 1                           ;
+;         2 data inputs ; 7                           ;
+;         3 data inputs ; 10                          ;
+;         4 data inputs ; 48                          ;
+;                       ;                             ;
+; Max LUT depth         ; 5.00                        ;
+; Average LUT depth     ; 1.60                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+    Info: Processing started: Wed Oct 14 18:06:30 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off lab_exam_1 -c lab_exam_1
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file basic_BCD_counter.v
+    Info (12023): Found entity 1: basic_BCD_counter File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/basic_BCD_counter.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file sequential_B_to_BCD_converter.v
+    Info (12023): Found entity 1: sequential_B_to_BCD_converter File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/sequential_B_to_BCD_converter.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file BCD_counter.v
+    Info (12023): Found entity 1: BCD_counter File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_counter.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file hex_display_driver.v
+    Info (12023): Found entity 1: hex_display_driver File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/hex_display_driver.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file BCD_exam.qxp
+    Info (12023): Found entity 1: BCD_exam File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_exam.qxp Line: -1
+Info (12021): Found 1 design units, including 1 entities, in source file BCD_Lab_Exam.sv
+    Info (12023): Found entity 1: BCD_Lab_Exam File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 1
+Warning (10236): Verilog HDL Implicit Net warning at BCD_counter.v(15): created implicit net for "rollover1000" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_counter.v Line: 15
+Info (12127): Elaborating entity "BCD_Lab_Exam" for the top level hierarchy
+Info (12128): Elaborating entity "BCD_exam" for hierarchy "BCD_exam:exam_1" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 43
+Info (12128): Elaborating entity "sequential_B_to_BCD_converter" for hierarchy "sequential_B_to_BCD_converter:sbcd1" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 55
+Info (12128): Elaborating entity "BCD_counter" for hierarchy "sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/sequential_B_to_BCD_converter.v Line: 85
+Info (12128): Elaborating entity "basic_BCD_counter" for hierarchy "sequential_B_to_BCD_converter:sbcd1|BCD_counter:BCD_counter_1|basic_BCD_counter:basic_BCD_counter_1" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_counter.v Line: 24
+Info (12128): Elaborating entity "hex_display_driver" for hierarchy "sequential_B_to_BCD_converter:sbcd1|hex_display_driver:hex_display_0" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/sequential_B_to_BCD_converter.v Line: 90
+Warning (12240): Synthesis found one or more imported partitions that will be treated as black boxes for timing analysis during synthesis
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[0]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[1]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[2]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[3]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[4]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[10]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[11]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[12]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[13]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[14]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[15]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[16]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+    Warning (13410): Pin "LEDR[17]" is stuck at GND File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 3
+Info (286031): Timing-Driven Synthesis is running on partition "Top"
+Info (35026): Attempting to remove 152 I/O cell(s) that do not connect to top-level pins or have illegal connectivity
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[0]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[1]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[2]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[3]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[4]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[5]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[6]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[7]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[7]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[8]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[8]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[9]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[9]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[10]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[10]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[11]~output"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v1[11]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v6[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v10[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v2[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v3[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v4[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v5[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|clk~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|clk"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v8[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[5]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[5]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[6]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[6]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[3]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[4]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v9[4]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[0]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[0]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[1]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[1]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[2]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[2]"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[3]~input"
+    Info (35027): Removed I/O cell "BCD_exam:exam_1|v7[3]"
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 17 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[1]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[2]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[3]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[4]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[5]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[6]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[7]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[8]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[9]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[10]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[11]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[12]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[13]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[14]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[15]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[16]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+    Warning (15610): No output dependent on input pin "SW[17]" File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/lab_exam_1/BCD_Lab_Exam.sv Line: 2
+Info (21057): Implemented 1039 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 19 input pins
+    Info (21059): Implemented 74 output pins
+    Info (21061): Implemented 946 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 41 warnings
+    Info: Peak virtual memory: 460 megabytes
+    Info: Processing ended: Wed Oct 14 18:06:36 2026
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:16
+
+

@@ -1,0 +1,16 @@
+If the Quartus Programmer says "failed" when you try to program a DE2 board try the following steps:
+
+1. Leave the Programmer window open. (This step is important)
+2. Open a terminal window (press the windows key on the key board and type "terminal" then press enter). (shown in the figure below)
+3. Type "sudo /usr/local/bin/reset_usb" into the terminal and press enter.
+
+reset_usb.png
+
+if this step is successful you should see: "Killing the JTAG Daemon to reset quartus programming bug" followed by "Done". If you do not see this message, try to program the board again and while the board is programming repeat step 3.
+
+4. Close the Programmer window in Quartus.
+5. Turn the power off on the DE2-115 board (red button on the left side)
+6. Turn the power back on (same red button)
+7. Open the Programmer window and try to program the board again. (If no hardware is detected in the "Hardware Setup" window, repeat steps 4-7)
+
+The board should now program, if it doesn't you may need to reboot the computer.
