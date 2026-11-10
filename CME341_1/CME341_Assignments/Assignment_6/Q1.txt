@@ -1,0 +1,90 @@
+module program_memory(addr, clkbar, data)
+input [7:0] addr;
+input clkbar;
+output data; 
+
+
+module program_sequencer(clk, sync_reset, jmp, jmp_nz, jmp_addr, dont_jmp, pm_addr)
+input sync_reset;
+input clk; 
+input jmp;
+input clkbar;
+output data; 
+input [7:0] addr;
+input clkbar;
+output data; 
+
+
+
+
+module microprocessor(reset, clk, i_pins, o_reg)
+wire [7:0] pm_data;
+wire sync_reset;
+wire [7:0] pm_address;
+wire jump;
+wire conditional_jump;
+wire [3:0] LS_nibble_ir;
+wire i_mux_select;
+wire x_reg_select;
+wire y_reg_select;
+wire [3:0] source_select;
+wire [8:0] reg_enables;
+wire zero_flag;
+wire [3:0] data_mem_addr;
+wire [3:0] data_bus;
+wire [3:0] dm;
+wire clkbar;
+
+program_sequencer program_sequencer(
+		.clk(clk)
+		.sync_reset(sync_reset)
+		.jmp(jump)
+		.jump_nz(conditional_jump)
+		.jmp_addr(LS_nibble_ir)
+		.dont_jmp(zero_flag)
+);
+
+program_memory program_memory(
+		.clk(clkbar)
+		.addr(pm_addr)
+		.data(pm_data)
+);
+
+
+Computational_unit Computational_unit(
+		.nibble_ir(LS_nibble_ir)
+		.i_sel(i_mux_select)
+		.x_sel(x_reg_select)
+		.y_sel(y_reg_select)
+		.source_sel(source_select)
+		.reg_en(reg_enables)
+);
+
+Instruction_decoder instr_decoder (
+    .next_instr(pm_data),
+    .sync_reset(sync_reset),
+    .jmp(jump),
+    .jmp_nz(conditional_jump),
+
+    .ir_nibble(LS_nibble_ir),
+	.i_sel(i_mux_select)
+	.x_sel(x_reg_select)
+	.y_sel(y_reg_select)
+    	.source_sel(source_select),
+    	.reg_en(reg_enables)
+);
+
+data_memory data_memory(
+		.addr(data_mem_addr)
+		.data_in(data_bus)
+		.data_out(dm)
+		.w_en(reg_enables[7])
+);
+
+
+
+
+
+
+
+
