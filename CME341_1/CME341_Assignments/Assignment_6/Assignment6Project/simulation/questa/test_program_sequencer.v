@@ -1,4 +1,3 @@
-
 `timescale 1us / 1ns
 module test_program_sequencer();
 reg clk;
@@ -25,8 +24,8 @@ else
 // a hardware counter
 always @ *
 case (count)
-4?b0000:
-2
+4'b0000:
+
 begin
 sync_reset = 1'b1;
 jump = 1'b0;
@@ -34,7 +33,7 @@ zero_flag = 1'b1;
 conditional_jump = 1'b0;
 LS_nibble_ir = 4'h0;
 // on first time through the loop pc = 0
-if (pm_address == 8'h00) correct_address =1?b1;
+if (pm_address == 8'h00) correct_address =1'b1;
 else correct_address =1'b0; // pm_address in wrong
 end
 4'b0001:
@@ -60,93 +59,93 @@ end
 4'b0011:
 begin
 sync_reset = 1'b0;
-jump = 1?b0;
-zero_flag = 1?b0;
-conditional_jump = 1?b0;
-LS_nibble_ir = 4?hA;
-3
-if (pm_address == 8?hA1) correct_address =1?b1;
-else correct_address =1?b0;
+jump = 1'b0;
+zero_flag = 1'b0;
+conditional_jump = 1'b0;
+LS_nibble_ir = 4'hA;
+
+if (pm_address == 8'hA1) correct_address =1'b1;
+else correct_address =1'b0;
 end
-4?b0100:
+4'b0100:
 begin
-sync_reset = 1?b0;
-jump = 1?b0;
-zero_flag = 1?b0;
-conditional_jump = 1?b1;
-LS_nibble_ir = 4?h1;
-if (pm_address == 8?h10) correct_address =1?b1;
-else correct_address =1?b0;
+sync_reset = 1'b0;
+jump = 1'b0;
+zero_flag = 1'b0;
+conditional_jump = 1'b1;
+LS_nibble_ir = 4'h1;
+if (pm_address == 8'h10) correct_address =1'b1;
+else correct_address =1'b0;
 end
-4?b0101:
+4'b0101:
 begin
-sync_reset = 1?b0;
-jump = 1?b0;
-zero_flag = 1?b1;
-conditional_jump = 1?b1;
-LS_nibble_ir = 4?h1;
-if (pm_address == 8?h11) correct_address =1?b1;
-else correct_address =1?b0;
+sync_reset = 1'b0;
+jump = 1'b0;
+zero_flag = 1'b1;
+conditional_jump = 1'b1;
+LS_nibble_ir = 4'h1;
+if (pm_address == 8'h11) correct_address =1'b1;
+else correct_address =1'b0;
 end
-4?b0110:
+4'b0110:
 begin
-sync_reset = 1?b0;
-jump = 1?b0;
-zero_flag = 1?b1;
-conditional_jump = 1?b0;
-LS_nibble_ir = 4?hB;
-if (pm_address == 8?h12) correct_address =1?b1;
-else correct_address =1?b0;
+sync_reset = 1'b0;
+jump = 1'b0;
+zero_flag = 1'b1;
+conditional_jump = 1'b0;
+LS_nibble_ir = 4'hB;
+if (pm_address == 8'h12) correct_address =1'b1;
+else correct_address =1'b0;
 end
-4?b0111:
+4'b0111:
 begin
-sync_reset = 1?b0;
-4
-jump = 1?b0;
-zero_flag = 1?b0;
-conditional_jump = 1?b0;
-LS_nibble_ir = 4?h3;
-if (pm_address == 8?h13) correct_address =1?b1;
-else correct_address =1?b0;
+sync_reset = 1'b0;
+
+jump = 1'b0;
+zero_flag = 1'b0;
+conditional_jump = 1'b0;
+LS_nibble_ir = 4'h3;
+if (pm_address == 8'h13) correct_address =1'b1;
+else correct_address =1'b0;
 end
-4?b1000:
+4'b1000:
 begin
-sync_reset = 1?b0;
-jump = 1?b0;
-zero_flag = 1?b0;
-conditional_jump = 1?b0;
-LS_nibble_ir = 4?h3;
-if (pm_address == 8?h14) correct_address =1?b1;
-else correct_address =1?b0;
+sync_reset = 1'b0;
+jump = 1'b0;
+zero_flag = 1'b0;
+conditional_jump = 1'b0;
+LS_nibble_ir = 4'h3;
+if (pm_address == 8'h14) correct_address =1'b1;
+else correct_address =1'b0;
 end
-4?b1001:
+4'b1001:
 begin
-sync_reset = 1?b0;
-jump = 1?b0;
-zero_flag = 1?b0;
-conditional_jump = 1?b0;
-LS_nibble_ir = 4?h3;
-if (pm_address == 8?h15) correct_address =1?b1;
-else correct_address =1?b0;
+sync_reset = 1'b0;
+jump = 1'b0;
+zero_flag = 1'b0;
+conditional_jump = 1'b0;
+LS_nibble_ir = 4'h3;
+if (pm_address == 8'h15) correct_address =1'b1;
+else correct_address =1'b0;
 end
 default: // this should never happen
 begin
-sync_reset = 1?b0;
-jump = 1?b0;
-zero_flag = 1?b0;
-conditional_jump = 1?b0;
-LS_nibble_ir = 4?h0;
-correct_address = 1?b0;
+sync_reset = 1'b0;
+jump = 1'b0;
+zero_flag = 1'b0;
+conditional_jump = 1'b0;
+LS_nibble_ir = 4'h0;
+correct_address = 1'b0;
 end
 endcase
-5
-program_sequencer prog_sequencer (
+
+program_sequencer program_sequencer (
 .clk(clk),
-.sync_reset(sync_reset)
+.sync_reset(sync_reset),
 .dont_jump(zero_flag),
 .jmp(jump),
 .jmp_nz(conditional_jump),
-.jump_addr(LS_nibble_ir),
+.jmp_addr(LS_nibble_ir),
 .pm_addr(pm_address)
 );
 endmodule

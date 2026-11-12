@@ -1,6 +1,11 @@
 m255
 K4
 z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
 13
 !s112 1.1
 !i10d 8192
@@ -8,3 +13,88 @@ z2
 !i10f 100
 cModel Technology
 d/home/nyk438/engr-ece
+T_opt
+!i145 1
+!i144 0
+!s110 1794427430
+V9hj7<eHOh2a[3bn@OLJN]2
+04 22 4 work test_program_sequencer fast 0
+=1-b07b252409d8-6af4ca26-754b3-3709a
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U3 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work -L altera_ver -L cycloneive_ver -L altera_mf_ver +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2025.2;82
+vhard_block
+Z3 2/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo
+Z4 !s110 1794427419
+!i10b 1
+!s100 J[_zJgG>jd0j06XOI]^d@3
+IB9]SVQNbDee]c_LGOFMj]3
+Z5 d/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa
+Z6 w1794427407
+Z7 8/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo
+Z8 F/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo
+!i122 8
+L0 910 34
+Z9 VDg1SIo80bB@j0V0VzS_@n1
+Z10 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z11 !s108 1794427419.000000
+Z12 !s107 /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo|
+Z13 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo|
+!i113 0
+Z14 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vprogram_sequencer
+R3
+R4
+!i10b 1
+!s100 HL<42HhDWggTj?Am;Kfhg3
+IcL52UdUTRhKFF>E_XC?M;2
+R5
+R6
+R7
+R8
+!i122 8
+L0 32 877
+R9
+R10
+r1
+!s85 0
+31
+R11
+R12
+R13
+!i113 0
+R14
+R2
+vtest_program_sequencer
+2/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v
+R4
+!i10b 1
+!s100 :Xj9F[MIomFU1lH5j:nW@3
+IPXj@B7fE5PPJTSe6Me0462
+R5
+w1794423371
+8/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v
+F/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v
+!i122 7
+L0 2 150
+R9
+R10
+r1
+!s85 0
+31
+R11
+!s107 /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v|
+!s90 -reportprogress|300|-work|work|-vopt|-stats=none|/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v|
+!i113 0
+R14
+R2

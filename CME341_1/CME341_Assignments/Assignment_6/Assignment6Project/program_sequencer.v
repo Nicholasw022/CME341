@@ -11,7 +11,10 @@ module program_sequencer(
 reg [7:0] pc;
 
 always@(posedge clk)
+if (sync_reset == 1'd0)
 pc = pm_addr;
+else
+pc = pc;
 
 
 always@*

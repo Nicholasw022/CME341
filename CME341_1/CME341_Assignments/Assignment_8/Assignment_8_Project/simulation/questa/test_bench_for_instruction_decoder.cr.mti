@@ -1,0 +1,9 @@
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v {1 {vlog -work work -vopt -stats=none /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vlog-220) '/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.mpf' is used as the ini file.
+-- Compiling module test_bench_for_instruction_decoder
+
+Top level modules:
+	test_bench_for_instruction_decoder
+
+} {} {}}

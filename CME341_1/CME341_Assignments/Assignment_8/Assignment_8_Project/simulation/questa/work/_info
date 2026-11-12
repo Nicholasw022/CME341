@@ -1,0 +1,104 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+R0
+R1
+R0
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+d/home/nyk438/engr-ece
+T_opt
+!i145 1
+!i144 0
+!s110 1794524646
+VNQQ=gP?dJAABdNRK_MVOW3
+04 34 4 work test_bench_for_instruction_decoder fast 0
+=1-562b8db94866-6af645e6-78ce2-7228
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U3 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work -L altera_mf_ver -L cycloneive_ver -L altera_ver +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2025.2;82
+vhard_block
+Z3 2/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/instruction_decoder.vo
+Z4 !s110 1794524633
+!i10b 1
+!s100 106FgkC7PXF;Tb<SR:1bT0
+I?W>Aj6Qgil;fTS4h5?30P0
+Z5 d/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa
+Z6 w1794524617
+Z7 8/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/instruction_decoder.vo
+Z8 F/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/instruction_decoder.vo
+!i122 12
+L0 1424 34
+Z9 VDg1SIo80bB@j0V0VzS_@n1
+Z10 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z11 !s108 1794524633.000000
+Z12 !s107 /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/instruction_decoder.vo|
+Z13 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/instruction_decoder.vo|
+!i113 0
+Z14 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vinstruction_decoder
+R3
+R4
+!i10b 1
+!s100 4bi<N]3zGK@=;U8Y;o7^C3
+IZ_De0UzT[=JBmL>;IDake2
+R5
+R6
+R7
+R8
+!i122 12
+L0 32 1391
+R9
+R10
+r1
+!s85 0
+31
+R11
+R12
+R13
+!i113 0
+R14
+R2
+vtest_bench_for_instruction_decoder
+2/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v
+R4
+!i10b 1
+!s100 09e;DWm5EAN;YB6S@PInF3
+I@kl1T5Rk58>5=an^MUDHo3
+R5
+w1794519964
+8/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v
+F/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v
+!i122 11
+L0 82 113
+R9
+R10
+r1
+!s85 0
+31
+!s108 1794524632.000000
+!s107 /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v|
+!s90 -reportprogress|300|-work|work|-vopt|-stats=none|/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_8/Assignment_8_Project/simulation/questa/test_bench_for_instruction_decoder.v|
+!i113 0
+R14
+R2

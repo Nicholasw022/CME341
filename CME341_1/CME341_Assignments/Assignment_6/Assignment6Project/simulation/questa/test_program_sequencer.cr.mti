@@ -1,0 +1,18 @@
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo {1 {vlog -work work -vopt -stats=none /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/program_sequencer.vo
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vlog-220) '/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.mpf' is used as the ini file.
+-- Compiling module program_sequencer
+-- Compiling module hard_block
+
+Top level modules:
+	program_sequencer
+
+} {} {}} /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v {1 {vlog -work work -vopt -stats=none /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.v
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vlog-220) '/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Assignments/Assignment_6/Assignment6Project/simulation/questa/test_program_sequencer.mpf' is used as the ini file.
+-- Compiling module test_program_sequencer
+
+Top level modules:
+	test_program_sequencer
+
+} {} {}}
