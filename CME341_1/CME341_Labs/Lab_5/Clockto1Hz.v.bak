@@ -1,0 +1,5 @@
+module clk_1(
+input wire clk_27
+);
+
+//Converts 27MHz clock to 1Hz

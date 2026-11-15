@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Sat Nov 14 16:53:02 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+Revision Name : traffic_light_controller
+Top-level Entity Name : traffic_light_controller
+Family : Cyclone IV E
+Total logic elements : 1,066
+    Total combinational functions : 776
+    Dedicated logic registers : 689
+Total registers : 689
+Total pins : 37
+Total virtual pins : 0
+Total memory bits : 1,048,576
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

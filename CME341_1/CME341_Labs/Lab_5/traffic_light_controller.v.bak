@@ -1,0 +1,5 @@
+module traffic_light_controller(clk_27, clk, 
+
+);
+
+///Controls the logic and timing of the traffic light control

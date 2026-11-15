@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Sat Nov 14 22:36:32 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+Revision Name : traffic_controller_pedestrian
+Top-level Entity Name : traffic_controller_pedestrian
+Family : Cyclone IV E
+Total logic elements : 142
+    Total combinational functions : 136
+    Dedicated logic registers : 45
+Total registers : 45
+Total pins : 67
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

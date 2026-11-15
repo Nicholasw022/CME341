@@ -1,0 +1,2 @@
+Warning (10268): Verilog HDL information at Clockto1Hz.v(20): always construct contains both blocking and non-blocking assignments File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/Lab_5/Clockto1Hz.v Line: 20
+Warning (10268): Verilog HDL information at Clockto1Hz.v(30): always construct contains both blocking and non-blocking assignments File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/Lab_5/Clockto1Hz.v Line: 30

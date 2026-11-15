@@ -1,0 +1,105 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "North[0]",
+					"strict" : false
+				},
+				{
+					"name" : "North[3]",
+					"strict" : false
+				},
+				{
+					"name" : "North[6]",
+					"strict" : false
+				},
+				{
+					"name" : "South[0]",
+					"strict" : false
+				},
+				{
+					"name" : "South[3]",
+					"strict" : false
+				},
+				{
+					"name" : "South[4]",
+					"strict" : false
+				},
+				{
+					"name" : "South[5]",
+					"strict" : false
+				},
+				{
+					"name" : "South[6]",
+					"strict" : false
+				},
+				{
+					"name" : "East[0]",
+					"strict" : false
+				},
+				{
+					"name" : "East[3]",
+					"strict" : false
+				},
+				{
+					"name" : "East[6]",
+					"strict" : false
+				},
+				{
+					"name" : "West[0]",
+					"strict" : false
+				},
+				{
+					"name" : "West[3]",
+					"strict" : false
+				},
+				{
+					"name" : "West[6]",
+					"strict" : false
+				},
+				{
+					"name" : "timer[0]",
+					"strict" : false
+				},
+				{
+					"name" : "timer[1]",
+					"strict" : false
+				},
+				{
+					"name" : "timer[2]",
+					"strict" : false
+				},
+				{
+					"name" : "timer[3]",
+					"strict" : false
+				},
+				{
+					"name" : "timer[4]",
+					"strict" : false
+				},
+				{
+					"name" : "timer[5]",
+					"strict" : false
+				},
+				{
+					"name" : "reset_bar",
+					"strict" : false
+				},
+				{
+					"name" : "left_turn_request",
+					"strict" : false
+				},
+				{
+					"name" : "clk_27",
+					"strict" : false
+				},
+				{
+					"name" : "Debug",
+					"strict" : false
+				}
+			]
+		}
+	]
+}
