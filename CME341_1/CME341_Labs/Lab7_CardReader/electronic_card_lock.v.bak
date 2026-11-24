@@ -1,0 +1,35 @@
+module electronic_card_lock(input wire key_0, key_1,
+input wire[15:0] entry_code_on_card, // switches sw[15:0]
+input wire[1:0] card_type, // switches sw[17:16]
+output reg card_read,
+output reg trip_lock_for_guest);
+								 
+
+								 
+wire [15:0] data;
+wire d0;
+reg [15:0] q;
+
+assign data <= 16'HFFFF;
+
+
+always @ (posedge clk)
+if (load_data)
+guest_LFSR[15:0] <= data[15:0];
+else
+guest_LFSR <= {guest_LFSR[14:0],d0};
+
+
+always@*
+d0 <= guest_LFSR[1] ^ guest_LFSR[2] ^ guest_LFSR[4] ^ guest_LFSR[15] ; 
+
+always @* 
+        if (~key_0)          // key_0 pressed (active low) -> clear card_read
+            card_read = 1'b0;
+        else if (~key_1)     // key_1 pressed (active low) -> set card_read
+            card_read = 1'b1;
+
+				
+				
+
+endmodule

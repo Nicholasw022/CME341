@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Nov 16 16:38:55 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+Revision Name : second_midterm_quartus
+Top-level Entity Name : second_midterm_quartus
+Family : Cyclone IV E
+Total logic elements : 84
+    Total combinational functions : 75
+    Dedicated logic registers : 25
+Total registers : 25
+Total pins : 74
+Total virtual pins : 0
+Total memory bits : 2,048
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

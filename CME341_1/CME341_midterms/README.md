@@ -28,3 +28,21 @@ Apply full visibility to all modules in optimization
 
 Add signals clk, clear, seed, stimulus, student output, counter full bar and
 accumulator output to the wave window.
+
+
+
+
+
+B. Intel HEX Format (Lines Starting with :)
+
+Each line follows :LLAAAATT[DD...]CC:
+
+    LL: Byte count (hex)
+
+    AAAA: Starting 16-bit address (hex)
+
+    TT: Record type (00 = data, 01 = EOF)
+
+    DD...: Data bytes
+
+    CC: Two's-complement checksum

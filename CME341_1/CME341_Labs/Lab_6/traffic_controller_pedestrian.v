@@ -2,20 +2,39 @@ module traffic_controller_pedestrian(
 input wire clk_27,
 input wire Debug,
 input wire reset_bar,
-output reg [6:0] North,
-output reg [6:0] NorthBndWalk,
-output reg [6:0] South,
-output reg [6:0] SouthBndWalk,
-output reg [6:0] East,
-output reg [6:0] EastBndWalk,
-output reg [6:0] West,
-output reg [6:0] WestBndWalk,
-
-output reg [5:0] timer,
 input wire left_turn_request,
 input wire walk_request
+
+    output wire       northbound_green,
+    output wire       southbound_green,
+    output wire       eastbound_green,
+    output wire       westbound_green,
+    output wire       northbound_amber,
+    output wire       southbound_amber,
+    output wire       eastbound_amber,
+    output wire       westbound_amber,
+    output wire       northbound_red,
+    output wire       southbound_red,
+    output wire       eastbound_red,
+    output wire       westbound_red,
+    output wire [1:0] southbound_arrow,
+    output wire [5:0] westbound_walk_light,
+    output wire [5:0] eastbound_walk_light,
+    output wire [5:0] southbound_walk_light,
+    output wire [5:0] northbound_walk_light
+
 );
 
+
+reg [6:0] North,
+reg [6:0] NorthBndWalk,
+reg [6:0] South,
+reg [6:0] SouthBndWalk,
+reg [6:0] East,
+reg [6:0] EastBndWalk,
+reg [6:0] West,
+reg [6:0] WestBndWalk,
+reg [5:0] timer,
 wire clk;
 reg reset; 
 reg walk_request_store;
@@ -853,7 +872,30 @@ WestBndWalk = dontwalk;
 East = red;
 EastBndWalk = dontwalk;
 end
-				
+
+// Traffic light segments: [0] = Red, [6] = Amber, [3] = Green, [2:1] = Southbound Arrow
+assign northbound_red   = North[0];
+assign southbound_red   = South[0];
+assign eastbound_red    = East[0];
+assign westbound_red    = West[0];
+
+assign northbound_amber = North[6];
+assign southbound_amber = South[6];
+assign eastbound_amber  = East[6];
+assign westbound_amber  = West[6];
+
+assign northbound_green = North[3];
+assign southbound_green = South[3];
+assign eastbound_green  = East[3];
+assign westbound_green  = West[3];
+
+assign southbound_arrow = South[2:1];
+
+// Pedestrian walk/don't-walk segments: {segment[5], segment[6], segment[4:1]}
+assign westbound_walk_light  = {WestBndWalk[5],  WestBndWalk[6],  WestBndWalk[4:1]};
+assign eastbound_walk_light  = {EastBndWalk[5],  EastBndWalk[6],  EastBndWalk[4:1]};
+assign southbound_walk_light = {SouthBndWalk[5], SouthBndWalk[6], SouthBndWalk[4:1]};
+assign northbound_walk_light = {NorthBndWalk[5], NorthBndWalk[6], NorthBndWalk[4:1]};			
 
 
 Clockto1Hz Clockto1Hz(

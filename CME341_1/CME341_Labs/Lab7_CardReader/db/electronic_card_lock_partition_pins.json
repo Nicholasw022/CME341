@@ -1,0 +1,97 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "card_read",
+					"strict" : false
+				},
+				{
+					"name" : "trip_lock_for_guest",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[1]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[0]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[3]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[2]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[5]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[4]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[7]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[6]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[8]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[9]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[10]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[11]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[12]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[13]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[14]",
+					"strict" : false
+				},
+				{
+					"name" : "entry_code_on_card[15]",
+					"strict" : false
+				},
+				{
+					"name" : "card_type[0]",
+					"strict" : false
+				},
+				{
+					"name" : "card_type[1]",
+					"strict" : false
+				},
+				{
+					"name" : "key_0",
+					"strict" : false
+				},
+				{
+					"name" : "key_1",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

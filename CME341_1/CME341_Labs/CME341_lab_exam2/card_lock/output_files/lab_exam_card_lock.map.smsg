@@ -1,0 +1,2 @@
+Warning (10268): Verilog HDL information at electronic_card_lock.v(22): always construct contains both blocking and non-blocking assignments File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/electronic_card_lock.v Line: 22
+Warning (10268): Verilog HDL information at electronic_card_lock.v(45): always construct contains both blocking and non-blocking assignments File: /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/electronic_card_lock.v Line: 45

@@ -1,0 +1,41 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'card_read$latch'
+Slack : -3.454
+TNS   : -178.754
+
+Type  : Slow 1200mV 85C Model Hold 'card_read$latch'
+Slack : 0.384
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'card_read$latch'
+Slack : -1.285
+TNS   : -82.240
+
+Type  : Slow 1200mV 0C Model Setup 'card_read$latch'
+Slack : -3.054
+TNS   : -157.853
+
+Type  : Slow 1200mV 0C Model Hold 'card_read$latch'
+Slack : 0.337
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'card_read$latch'
+Slack : -1.285
+TNS   : -82.240
+
+Type  : Fast 1200mV 0C Model Setup 'card_read$latch'
+Slack : -1.148
+TNS   : -54.225
+
+Type  : Fast 1200mV 0C Model Hold 'card_read$latch'
+Slack : 0.173
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'card_read$latch'
+Slack : -1.000
+TNS   : -64.000
+
+------------------------------------------------------------

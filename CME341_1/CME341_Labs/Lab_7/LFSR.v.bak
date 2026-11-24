@@ -1,0 +1,9 @@
+module LFSR(
+input wire clk,
+input wire Debug,
+input wire reset_bar,
+output reg [6:0] North,
+output reg [6:0] NorthBndWalk,
+output reg [6:0] South
+
+);

@@ -1,0 +1,26 @@
+Quartus Prime Archive log --	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus_tmp_archive.qarlog
+
+Archive:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus_tmp_archive.qar
+Date:		Wed Nov 18 14:30:01 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+	=========== Files Selected: ===========
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/assignment_defaults.qdf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/instruction_decoder.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/program_memory.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/program_memory_preamble.hex
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/program_sequencer.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus.qpf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus.qsf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus.sdc
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus.v
+	======= Total: 9 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
+
+
+******* Archived project restoration attempt on Wed Nov 18 14:30:03 2026
+Source archive file:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q6/second_midterm_quartus_tmp_archive.qar
+Archive was extracted into	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q7/
+		 - successfully.

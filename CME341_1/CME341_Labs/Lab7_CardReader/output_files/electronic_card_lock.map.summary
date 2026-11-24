@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Nov 23 17:55:20 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+Revision Name : electronic_card_lock
+Top-level Entity Name : electronic_card_lock
+Family : Cyclone IV E
+Total logic elements : 163
+    Total combinational functions : 147
+    Dedicated logic registers : 64
+Total registers : 64
+Total pins : 22
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

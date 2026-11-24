@@ -1,0 +1,47 @@
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
++-------------------------------------------------------------------------------+
+; Quartus Prime QXP Design File                                                 ;
++------------------+------------------------------------------------------------+
+; Field            ; Value                                                      ;
++------------------+------------------------------------------------------------+
+; Entity           ; magic_exam_card                                            ;
+; Case Sensitive   ;                                                            ;
+; QXP Source       ; magic_exam_card.qxp                                        ;
+; Software Version ; Version 22.1std.1 Build 917 02/14/2023 SC Standard Edition ;
+; Date             ; Wed Nov  8 12:41:11 2023                                   ;
+; Contents         ; Netlist Only                                               ;
+; Family           ; EP4CE115F29C7                                              ;
+; Device           ; CYCLONEIVE6F780C7                                          ;
++------------------+------------------------------------------------------------+
+
++---------------------------------------------------------------------+
+; Boundary Ports                                                      ;
++---------------+--------+--------------------------------------------+
+; Port Name     ; Type   ; Default Value                              ;
++---------------+--------+--------------------------------------------+
+; clk           ; input  ; 0                                          ;
+; trip          ; input  ; 0                                          ;
+; v1 [1:0]      ; input  ; 00                                         ;
+; v2 [15:0]     ; input  ; 0000000000000000                           ;
+; number [15:0] ; output ; 0000000000000000                           ;
+; ctype [1:0]   ; output ; 00                                         ;
+; key_0         ; output ; 0                                          ;
+; key_1         ; output ; 0                                          ;
+; state [7:0]   ; output ; 00000000                                   ;
+; score [9:0]   ; output ; 0000000000                                 ;
+; HEX [41:0]    ; output ; 000000000000000000000000000000000000000000 ;
++---------------+--------+--------------------------------------------+

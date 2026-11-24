@@ -1,0 +1,26 @@
+Quartus Prime Archive log --	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus_tmp_archive.qarlog
+
+Archive:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus_tmp_archive.qar
+Date:		Mon Nov 16 14:20:44 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+	=========== Files Selected: ===========
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/instruction_decoder.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/program_memory.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/program_memory_preamble.hex
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/program_sequencer.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus.qpf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus.qsf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus.sdc
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus.v
+/opt/intelFPGA/25.1.0/quartus/linux64/assignment_defaults.qdf
+	======= Total: 9 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
+
+
+******* Archived project restoration attempt on Mon Nov 16 14:20:45 2026
+Source archive file:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_quartus/second_midterm_quartus_tmp_archive.qar
+Archive was extracted into	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_2021/
+		 - successfully.

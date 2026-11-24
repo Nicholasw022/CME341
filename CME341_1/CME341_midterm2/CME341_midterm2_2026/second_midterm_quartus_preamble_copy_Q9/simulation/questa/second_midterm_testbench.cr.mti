@@ -1,0 +1,18 @@
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q9/simulation/questa/second_midterm_quartus.vo {1 {vlog -work work -vopt -stats=none /home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q9/simulation/questa/second_midterm_quartus.vo
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vlog-220) '/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q9/simulation/questa/second_midterm_testbench.mpf' is used as the ini file.
+-- Compiling module second_midterm_quartus
+-- Compiling module hard_block
+
+Top level modules:
+	second_midterm_quartus
+
+} {} {}} /home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q9/simulation/questa/second_midterm_testbench.v {1 {vlog -work work -vopt -stats=none /home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q9/simulation/questa/second_midterm_testbench.v
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vlog-220) '/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2026/second_midterm_quartus_preamble_copy_Q9/simulation/questa/second_midterm_testbench.mpf' is used as the ini file.
+-- Compiling module second_midterm_testbench
+
+Top level modules:
+	second_midterm_testbench
+
+} {} {}}

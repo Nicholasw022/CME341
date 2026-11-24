@@ -1,0 +1,18 @@
+Quartus Prime Archive log --	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/__second_midterm_quartus.auto.qarlog
+
+Archive:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/__second_midterm_quartus.auto.qar
+Date:		Mon Nov 16 20:15:11 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+	=========== Files Selected: ===========
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/db/second_midterm_quartus.cbx.xml
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/db/second_midterm_quartus.qpf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/output_files/second_midterm_quartus.flow.rpt
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/output_files/second_midterm_quartus.map.rpt
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2/second_midterm_MASTER/output_files/second_midterm_quartus.map.summary
+/opt/intelFPGA/25.1.0/quartus/linux64/assignment_defaults.qdf
+second_midterm_quartus.qsf
+	======= Total: 7 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.

@@ -1,0 +1,2933 @@
+// Copyright (C) 2025  Altera Corporation. All rights reserved.
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and any partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, the Altera Quartus Prime License Agreement,
+// the Altera IP License Agreement, or other applicable license
+// agreement, including, without limitation, that your use is for
+// the sole purpose of programming logic devices manufactured by
+// Altera and sold by Altera or its authorized distributors.  Please
+// refer to the Altera Software License Subscription Agreements 
+// on the Quartus Prime software download page.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus Prime"
+// VERSION "Version 25.1std.0 Build 1129 10/21/2025 SC Standard Edition"
+
+// DATE "11/16/2026 17:00:54"
+
+// 
+// Device: Altera EP4CE115F29C7 Package FBGA780
+// 
+
+// 
+// This Verilog file should be used for Questa Altera FPGA (Verilog) only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module second_midterm_quartus (
+	clk,
+	reset,
+	zero_flag,
+	sync_reset,
+	pm_address,
+	pm_data,
+	jump,
+	conditional_jump,
+	x_mux_select,
+	y_mux_select,
+	i_mux_select,
+	source_register_select,
+	LS_nibble_of_ir,
+	register_enables,
+	pc,
+	instr_register,
+	from_ID,
+	from_PS);
+input 	clk;
+input 	reset;
+input 	zero_flag;
+output 	sync_reset;
+output 	[7:0] pm_address;
+output 	[7:0] pm_data;
+output 	jump;
+output 	conditional_jump;
+output 	x_mux_select;
+output 	y_mux_select;
+output 	i_mux_select;
+output 	[3:0] source_register_select;
+output 	[3:0] LS_nibble_of_ir;
+output 	[8:0] register_enables;
+output 	[7:0] pc;
+output 	[7:0] instr_register;
+output 	[7:0] from_ID;
+output 	[7:0] from_PS;
+
+// Design Ports Information
+// sync_reset	=>  Location: PIN_AD2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[0]	=>  Location: PIN_W8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[1]	=>  Location: PIN_AD10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[2]	=>  Location: PIN_Y5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[3]	=>  Location: PIN_AH4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[4]	=>  Location: PIN_AG4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[5]	=>  Location: PIN_W3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[6]	=>  Location: PIN_Y7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_address[7]	=>  Location: PIN_W7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[0]	=>  Location: PIN_AD8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[1]	=>  Location: PIN_U5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[2]	=>  Location: PIN_AB8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[3]	=>  Location: PIN_Y6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[4]	=>  Location: PIN_AH6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[5]	=>  Location: PIN_AB9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[6]	=>  Location: PIN_AG6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pm_data[7]	=>  Location: PIN_AC7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// jump	=>  Location: PIN_AC4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// conditional_jump	=>  Location: PIN_AD1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// x_mux_select	=>  Location: PIN_AA4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// y_mux_select	=>  Location: PIN_T8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// i_mux_select	=>  Location: PIN_AB6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// source_register_select[0]	=>  Location: PIN_AB3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// source_register_select[1]	=>  Location: PIN_Y3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// source_register_select[2]	=>  Location: PIN_Y4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// source_register_select[3]	=>  Location: PIN_AC2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// LS_nibble_of_ir[0]	=>  Location: PIN_W2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// LS_nibble_of_ir[1]	=>  Location: PIN_AF2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// LS_nibble_of_ir[2]	=>  Location: PIN_AH3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// LS_nibble_of_ir[3]	=>  Location: PIN_AD5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[0]	=>  Location: PIN_U7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[1]	=>  Location: PIN_W4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[2]	=>  Location: PIN_V7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[3]	=>  Location: PIN_V5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[4]	=>  Location: PIN_U6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[5]	=>  Location: PIN_AF4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[6]	=>  Location: PIN_U8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[7]	=>  Location: PIN_AE1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// register_enables[8]	=>  Location: PIN_AD3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[0]	=>  Location: PIN_AA5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[1]	=>  Location: PIN_AA6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[2]	=>  Location: PIN_V8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[3]	=>  Location: PIN_AB4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[4]	=>  Location: PIN_AD4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[5]	=>  Location: PIN_AA7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[6]	=>  Location: PIN_AB5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// pc[7]	=>  Location: PIN_AC5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[0]	=>  Location: PIN_W1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[1]	=>  Location: PIN_AE3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[2]	=>  Location: PIN_AF5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[3]	=>  Location: PIN_AE6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[4]	=>  Location: PIN_AA3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[5]	=>  Location: PIN_V6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[6]	=>  Location: PIN_AC1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// instr_register[7]	=>  Location: PIN_AC3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[0]	=>  Location: PIN_AE2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[1]	=>  Location: PIN_E3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[2]	=>  Location: PIN_E28,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[3]	=>  Location: PIN_AF11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[4]	=>  Location: PIN_U2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[5]	=>  Location: PIN_AB12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[6]	=>  Location: PIN_AE27,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_ID[7]	=>  Location: PIN_G22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[0]	=>  Location: PIN_C26,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[1]	=>  Location: PIN_AE22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[2]	=>  Location: PIN_F21,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[3]	=>  Location: PIN_AH22,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[4]	=>  Location: PIN_D17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[5]	=>  Location: PIN_A26,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[6]	=>  Location: PIN_AH17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// from_PS[7]	=>  Location: PIN_H10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// zero_flag	=>  Location: PIN_AD7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// reset	=>  Location: PIN_V3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// clk	=>  Location: PIN_J1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+wire \sync_reset~output_o ;
+wire \pm_address[0]~output_o ;
+wire \pm_address[1]~output_o ;
+wire \pm_address[2]~output_o ;
+wire \pm_address[3]~output_o ;
+wire \pm_address[4]~output_o ;
+wire \pm_address[5]~output_o ;
+wire \pm_address[6]~output_o ;
+wire \pm_address[7]~output_o ;
+wire \pm_data[0]~output_o ;
+wire \pm_data[1]~output_o ;
+wire \pm_data[2]~output_o ;
+wire \pm_data[3]~output_o ;
+wire \pm_data[4]~output_o ;
+wire \pm_data[5]~output_o ;
+wire \pm_data[6]~output_o ;
+wire \pm_data[7]~output_o ;
+wire \jump~output_o ;
+wire \conditional_jump~output_o ;
+wire \x_mux_select~output_o ;
+wire \y_mux_select~output_o ;
+wire \i_mux_select~output_o ;
+wire \source_register_select[0]~output_o ;
+wire \source_register_select[1]~output_o ;
+wire \source_register_select[2]~output_o ;
+wire \source_register_select[3]~output_o ;
+wire \LS_nibble_of_ir[0]~output_o ;
+wire \LS_nibble_of_ir[1]~output_o ;
+wire \LS_nibble_of_ir[2]~output_o ;
+wire \LS_nibble_of_ir[3]~output_o ;
+wire \register_enables[0]~output_o ;
+wire \register_enables[1]~output_o ;
+wire \register_enables[2]~output_o ;
+wire \register_enables[3]~output_o ;
+wire \register_enables[4]~output_o ;
+wire \register_enables[5]~output_o ;
+wire \register_enables[6]~output_o ;
+wire \register_enables[7]~output_o ;
+wire \register_enables[8]~output_o ;
+wire \pc[0]~output_o ;
+wire \pc[1]~output_o ;
+wire \pc[2]~output_o ;
+wire \pc[3]~output_o ;
+wire \pc[4]~output_o ;
+wire \pc[5]~output_o ;
+wire \pc[6]~output_o ;
+wire \pc[7]~output_o ;
+wire \instr_register[0]~output_o ;
+wire \instr_register[1]~output_o ;
+wire \instr_register[2]~output_o ;
+wire \instr_register[3]~output_o ;
+wire \instr_register[4]~output_o ;
+wire \instr_register[5]~output_o ;
+wire \instr_register[6]~output_o ;
+wire \instr_register[7]~output_o ;
+wire \from_ID[0]~output_o ;
+wire \from_ID[1]~output_o ;
+wire \from_ID[2]~output_o ;
+wire \from_ID[3]~output_o ;
+wire \from_ID[4]~output_o ;
+wire \from_ID[5]~output_o ;
+wire \from_ID[6]~output_o ;
+wire \from_ID[7]~output_o ;
+wire \from_PS[0]~output_o ;
+wire \from_PS[1]~output_o ;
+wire \from_PS[2]~output_o ;
+wire \from_PS[3]~output_o ;
+wire \from_PS[4]~output_o ;
+wire \from_PS[5]~output_o ;
+wire \from_PS[6]~output_o ;
+wire \from_PS[7]~output_o ;
+wire \clk~input_o ;
+wire \clk~inputclkctrl_outclk ;
+wire \reset~input_o ;
+wire \sync_reset~reg0_q ;
+wire \program_sequencer|Add0~0_combout ;
+wire \zero_flag~input_o ;
+wire \program_sequencer|pm_addr[7]~6_combout ;
+wire \program_sequencer|Add0~1 ;
+wire \program_sequencer|Add0~3 ;
+wire \program_sequencer|Add0~5 ;
+wire \program_sequencer|Add0~6_combout ;
+wire \program_sequencer|pm_addr[3]~4_combout ;
+wire \program_sequencer|LessThan0~0_combout ;
+wire \program_sequencer|pm_addr[4]~7_combout ;
+wire \program_sequencer|Add0~7 ;
+wire \program_sequencer|Add0~8_combout ;
+wire \program_sequencer|pm_addr[4]~5_combout ;
+wire \program_sequencer|Add0~11 ;
+wire \program_sequencer|Add0~12_combout ;
+wire \program_sequencer|Add0~13 ;
+wire \program_sequencer|Add0~14_combout ;
+wire \program_sequencer|pm_addr[7]~11_combout ;
+wire \program_sequencer|pm_addr[6]~10_combout ;
+wire \program_sequencer|pm_addr[4]~8_combout ;
+wire \program_sequencer|Add0~9 ;
+wire \program_sequencer|Add0~10_combout ;
+wire \program_sequencer|pm_addr[5]~9_combout ;
+wire \program_sequencer|LessThan0~1_combout ;
+wire \program_sequencer|LessThan0~2_combout ;
+wire \program_sequencer|Add0~4_combout ;
+wire \program_sequencer|pm_addr[2]~3_combout ;
+wire \instruction_decoder|Equal26~0_combout ;
+wire \program_sequencer|Add0~2_combout ;
+wire \program_sequencer|pm_addr[1]~2_combout ;
+wire \instruction_decoder|Equal27~0_combout ;
+wire \program_sequencer|pm_addr[0]~0_combout ;
+wire \program_sequencer|pm_addr[0]~1_combout ;
+wire \instruction_decoder|jmp~0_combout ;
+wire \instruction_decoder|jmp_nz~0_combout ;
+wire \instruction_decoder|x_sel~0_combout ;
+wire \instruction_decoder|y_sel~0_combout ;
+wire \instruction_decoder|i_sel~7_combout ;
+wire \instruction_decoder|i_sel~8_combout ;
+wire \instruction_decoder|Equal0~0_combout ;
+wire \instruction_decoder|Equal0~1_combout ;
+wire \instruction_decoder|always2~0_combout ;
+wire \instruction_decoder|source_sel[2]~17_combout ;
+wire \instruction_decoder|source_sel[0]~20_combout ;
+wire \instruction_decoder|source_sel[1]~18_combout ;
+wire \instruction_decoder|source_sel[1]~19_combout ;
+wire \instruction_decoder|source_sel[2]~10_combout ;
+wire \instruction_decoder|source_sel[2]~7_combout ;
+wire \instruction_decoder|source_sel[2]~22_combout ;
+wire \instruction_decoder|source_sel[3]~21_combout ;
+wire \instruction_decoder|Equal8~0_combout ;
+wire \instruction_decoder|Equal9~0_combout ;
+wire \instruction_decoder|reg_en[0]~31_combout ;
+wire \instruction_decoder|Equal9~1_combout ;
+wire \instruction_decoder|Equal8~1_combout ;
+wire \instruction_decoder|reg_en[1]~32_combout ;
+wire \instruction_decoder|Equal8~2_combout ;
+wire \instruction_decoder|reg_en[2]~33_combout ;
+wire \instruction_decoder|Equal8~3_combout ;
+wire \instruction_decoder|reg_en[3]~34_combout ;
+wire \instruction_decoder|reg_en[4]~30_combout ;
+wire \instruction_decoder|reg_en[5]~40_combout ;
+wire \instruction_decoder|reg_en[5]~41_combout ;
+wire \instruction_decoder|reg_en[6]~35_combout ;
+wire \instruction_decoder|reg_en[6]~38_combout ;
+wire \instruction_decoder|reg_en[6]~39_combout ;
+wire \instruction_decoder|reg_en[7]~12_combout ;
+wire \instruction_decoder|reg_en[7]~36_combout ;
+wire \instruction_decoder|reg_en[8]~20_combout ;
+wire \instruction_decoder|reg_en[8]~37_combout ;
+wire \instruction_decoder|Equal21~0_combout ;
+wire [7:0] \instruction_decoder|ir ;
+wire [7:0] \program_memory|altsyncram_component|auto_generated|q_a ;
+wire [7:0] \program_sequencer|pc ;
+
+wire [17:0] \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus ;
+
+assign \program_memory|altsyncram_component|auto_generated|q_a [0] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [0];
+assign \program_memory|altsyncram_component|auto_generated|q_a [1] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [1];
+assign \program_memory|altsyncram_component|auto_generated|q_a [2] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [2];
+assign \program_memory|altsyncram_component|auto_generated|q_a [3] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [3];
+assign \program_memory|altsyncram_component|auto_generated|q_a [4] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [4];
+assign \program_memory|altsyncram_component|auto_generated|q_a [5] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [5];
+assign \program_memory|altsyncram_component|auto_generated|q_a [6] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [6];
+assign \program_memory|altsyncram_component|auto_generated|q_a [7] = \program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus [7];
+
+hard_block auto_generated_inst(
+	.devpor(devpor),
+	.devclrn(devclrn),
+	.devoe(devoe));
+
+// Location: IOOBUF_X0_Y22_N23
+cycloneive_io_obuf \sync_reset~output (
+	.i(\sync_reset~reg0_q ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\sync_reset~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \sync_reset~output .bus_hold = "false";
+defparam \sync_reset~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y11_N16
+cycloneive_io_obuf \pm_address[0]~output (
+	.i(\program_sequencer|pm_addr[0]~1_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[0]~output .bus_hold = "false";
+defparam \pm_address[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X13_Y0_N23
+cycloneive_io_obuf \pm_address[1]~output (
+	.i(\program_sequencer|pm_addr[1]~2_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[1]~output .bus_hold = "false";
+defparam \pm_address[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y12_N16
+cycloneive_io_obuf \pm_address[2]~output (
+	.i(\program_sequencer|pm_addr[2]~3_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[2]~output .bus_hold = "false";
+defparam \pm_address[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X9_Y0_N16
+cycloneive_io_obuf \pm_address[3]~output (
+	.i(\program_sequencer|pm_addr[3]~4_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[3]~output .bus_hold = "false";
+defparam \pm_address[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X9_Y0_N23
+cycloneive_io_obuf \pm_address[4]~output (
+	.i(\program_sequencer|pm_addr[4]~8_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[4]~output .bus_hold = "false";
+defparam \pm_address[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y13_N2
+cycloneive_io_obuf \pm_address[5]~output (
+	.i(\program_sequencer|pm_addr[5]~9_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[5]~output .bus_hold = "false";
+defparam \pm_address[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y11_N23
+cycloneive_io_obuf \pm_address[6]~output (
+	.i(\program_sequencer|pm_addr[6]~10_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[6]~output .bus_hold = "false";
+defparam \pm_address[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y12_N23
+cycloneive_io_obuf \pm_address[7]~output (
+	.i(\program_sequencer|pm_addr[7]~11_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_address[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_address[7]~output .bus_hold = "false";
+defparam \pm_address[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X9_Y0_N9
+cycloneive_io_obuf \pm_data[0]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [0]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[0]~output .bus_hold = "false";
+defparam \pm_data[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y24_N2
+cycloneive_io_obuf \pm_data[1]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [1]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[1]~output .bus_hold = "false";
+defparam \pm_data[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X11_Y0_N2
+cycloneive_io_obuf \pm_data[2]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [2]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[2]~output .bus_hold = "false";
+defparam \pm_data[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y13_N9
+cycloneive_io_obuf \pm_data[3]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [3]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[3]~output .bus_hold = "false";
+defparam \pm_data[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X11_Y0_N16
+cycloneive_io_obuf \pm_data[4]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [4]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[4]~output .bus_hold = "false";
+defparam \pm_data[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X11_Y0_N9
+cycloneive_io_obuf \pm_data[5]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [5]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[5]~output .bus_hold = "false";
+defparam \pm_data[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X11_Y0_N23
+cycloneive_io_obuf \pm_data[6]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [6]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[6]~output .bus_hold = "false";
+defparam \pm_data[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X9_Y0_N2
+cycloneive_io_obuf \pm_data[7]~output (
+	.i(\program_memory|altsyncram_component|auto_generated|q_a [7]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pm_data[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pm_data[7]~output .bus_hold = "false";
+defparam \pm_data[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y4_N2
+cycloneive_io_obuf \jump~output (
+	.i(\instruction_decoder|jmp~0_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\jump~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \jump~output .bus_hold = "false";
+defparam \jump~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y21_N16
+cycloneive_io_obuf \conditional_jump~output (
+	.i(\instruction_decoder|jmp_nz~0_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\conditional_jump~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \conditional_jump~output .bus_hold = "false";
+defparam \conditional_jump~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y19_N2
+cycloneive_io_obuf \x_mux_select~output (
+	.i(\instruction_decoder|x_sel~0_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\x_mux_select~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \x_mux_select~output .bus_hold = "false";
+defparam \x_mux_select~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y20_N16
+cycloneive_io_obuf \y_mux_select~output (
+	.i(\instruction_decoder|y_sel~0_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\y_mux_select~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \y_mux_select~output .bus_hold = "false";
+defparam \y_mux_select~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y4_N9
+cycloneive_io_obuf \i_mux_select~output (
+	.i(!\instruction_decoder|i_sel~8_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\i_mux_select~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \i_mux_select~output .bus_hold = "false";
+defparam \i_mux_select~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y21_N23
+cycloneive_io_obuf \source_register_select[0]~output (
+	.i(\instruction_decoder|source_sel[0]~20_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\source_register_select[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \source_register_select[0]~output .bus_hold = "false";
+defparam \source_register_select[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y24_N16
+cycloneive_io_obuf \source_register_select[1]~output (
+	.i(\instruction_decoder|source_sel[1]~19_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\source_register_select[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \source_register_select[1]~output .bus_hold = "false";
+defparam \source_register_select[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y24_N9
+cycloneive_io_obuf \source_register_select[2]~output (
+	.i(\instruction_decoder|source_sel[2]~22_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\source_register_select[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \source_register_select[2]~output .bus_hold = "false";
+defparam \source_register_select[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y24_N23
+cycloneive_io_obuf \source_register_select[3]~output (
+	.i(\instruction_decoder|source_sel[3]~21_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\source_register_select[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \source_register_select[3]~output .bus_hold = "false";
+defparam \source_register_select[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y26_N16
+cycloneive_io_obuf \LS_nibble_of_ir[0]~output (
+	.i(\instruction_decoder|ir [0]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\LS_nibble_of_ir[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \LS_nibble_of_ir[0]~output .bus_hold = "false";
+defparam \LS_nibble_of_ir[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y6_N2
+cycloneive_io_obuf \LS_nibble_of_ir[1]~output (
+	.i(\instruction_decoder|ir [1]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\LS_nibble_of_ir[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \LS_nibble_of_ir[1]~output .bus_hold = "false";
+defparam \LS_nibble_of_ir[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X5_Y0_N9
+cycloneive_io_obuf \LS_nibble_of_ir[2]~output (
+	.i(\instruction_decoder|ir [2]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\LS_nibble_of_ir[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \LS_nibble_of_ir[2]~output .bus_hold = "false";
+defparam \LS_nibble_of_ir[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X1_Y0_N23
+cycloneive_io_obuf \LS_nibble_of_ir[3]~output (
+	.i(\instruction_decoder|ir [3]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\LS_nibble_of_ir[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \LS_nibble_of_ir[3]~output .bus_hold = "false";
+defparam \LS_nibble_of_ir[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y18_N16
+cycloneive_io_obuf \register_enables[0]~output (
+	.i(\instruction_decoder|reg_en[0]~31_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[0]~output .bus_hold = "false";
+defparam \register_enables[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y14_N9
+cycloneive_io_obuf \register_enables[1]~output (
+	.i(\instruction_decoder|reg_en[1]~32_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[1]~output .bus_hold = "false";
+defparam \register_enables[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y14_N2
+cycloneive_io_obuf \register_enables[2]~output (
+	.i(\instruction_decoder|reg_en[2]~33_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[2]~output .bus_hold = "false";
+defparam \register_enables[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y15_N16
+cycloneive_io_obuf \register_enables[3]~output (
+	.i(\instruction_decoder|reg_en[3]~34_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[3]~output .bus_hold = "false";
+defparam \register_enables[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y25_N23
+cycloneive_io_obuf \register_enables[4]~output (
+	.i(!\instruction_decoder|reg_en[4]~30_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[4]~output .bus_hold = "false";
+defparam \register_enables[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X1_Y0_N2
+cycloneive_io_obuf \register_enables[5]~output (
+	.i(\instruction_decoder|reg_en[5]~41_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[5]~output .bus_hold = "false";
+defparam \register_enables[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y18_N23
+cycloneive_io_obuf \register_enables[6]~output (
+	.i(\instruction_decoder|reg_en[6]~39_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[6]~output .bus_hold = "false";
+defparam \register_enables[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y16_N16
+cycloneive_io_obuf \register_enables[7]~output (
+	.i(\instruction_decoder|reg_en[7]~36_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[7]~output .bus_hold = "false";
+defparam \register_enables[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y22_N16
+cycloneive_io_obuf \register_enables[8]~output (
+	.i(\instruction_decoder|reg_en[8]~37_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\register_enables[8]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \register_enables[8]~output .bus_hold = "false";
+defparam \register_enables[8]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y10_N23
+cycloneive_io_obuf \pc[0]~output (
+	.i(\program_sequencer|pc [0]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[0]~output .bus_hold = "false";
+defparam \pc[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y10_N16
+cycloneive_io_obuf \pc[1]~output (
+	.i(\program_sequencer|pc [1]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[1]~output .bus_hold = "false";
+defparam \pc[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y15_N23
+cycloneive_io_obuf \pc[2]~output (
+	.i(\program_sequencer|pc [2]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[2]~output .bus_hold = "false";
+defparam \pc[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y8_N23
+cycloneive_io_obuf \pc[3]~output (
+	.i(\program_sequencer|pc [3]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[3]~output .bus_hold = "false";
+defparam \pc[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X1_Y0_N9
+cycloneive_io_obuf \pc[4]~output (
+	.i(\program_sequencer|pc [4]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[4]~output .bus_hold = "false";
+defparam \pc[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y9_N16
+cycloneive_io_obuf \pc[5]~output (
+	.i(\program_sequencer|pc [5]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[5]~output .bus_hold = "false";
+defparam \pc[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y4_N23
+cycloneive_io_obuf \pc[6]~output (
+	.i(\program_sequencer|pc [6]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[6]~output .bus_hold = "false";
+defparam \pc[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y5_N16
+cycloneive_io_obuf \pc[7]~output (
+	.i(\program_sequencer|pc [7]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\pc[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \pc[7]~output .bus_hold = "false";
+defparam \pc[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y25_N16
+cycloneive_io_obuf \instr_register[0]~output (
+	.i(\instruction_decoder|ir [0]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[0]~output .bus_hold = "false";
+defparam \instr_register[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y7_N9
+cycloneive_io_obuf \instr_register[1]~output (
+	.i(\instruction_decoder|ir [1]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[1]~output .bus_hold = "false";
+defparam \instr_register[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X5_Y0_N16
+cycloneive_io_obuf \instr_register[2]~output (
+	.i(\instruction_decoder|ir [2]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[2]~output .bus_hold = "false";
+defparam \instr_register[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X1_Y0_N16
+cycloneive_io_obuf \instr_register[3]~output (
+	.i(\instruction_decoder|ir [3]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[3]~output .bus_hold = "false";
+defparam \instr_register[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y19_N9
+cycloneive_io_obuf \instr_register[4]~output (
+	.i(\instruction_decoder|ir [4]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[4]~output .bus_hold = "false";
+defparam \instr_register[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y16_N23
+cycloneive_io_obuf \instr_register[5]~output (
+	.i(\instruction_decoder|ir [5]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[5]~output .bus_hold = "false";
+defparam \instr_register[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y23_N16
+cycloneive_io_obuf \instr_register[6]~output (
+	.i(\instruction_decoder|ir [6]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[6]~output .bus_hold = "false";
+defparam \instr_register[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y23_N23
+cycloneive_io_obuf \instr_register[7]~output (
+	.i(\instruction_decoder|ir [7]),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\instr_register[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \instr_register[7]~output .bus_hold = "false";
+defparam \instr_register[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y17_N16
+cycloneive_io_obuf \from_ID[0]~output (
+	.i(\instruction_decoder|Equal21~0_combout ),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[0]~output .bus_hold = "false";
+defparam \from_ID[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y66_N16
+cycloneive_io_obuf \from_ID[1]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[1]~output .bus_hold = "false";
+defparam \from_ID[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X115_Y57_N23
+cycloneive_io_obuf \from_ID[2]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[2]~output .bus_hold = "false";
+defparam \from_ID[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X35_Y0_N16
+cycloneive_io_obuf \from_ID[3]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[3]~output .bus_hold = "false";
+defparam \from_ID[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X0_Y30_N2
+cycloneive_io_obuf \from_ID[4]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[4]~output .bus_hold = "false";
+defparam \from_ID[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X45_Y0_N16
+cycloneive_io_obuf \from_ID[5]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[5]~output .bus_hold = "false";
+defparam \from_ID[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X115_Y12_N9
+cycloneive_io_obuf \from_ID[6]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[6]~output .bus_hold = "false";
+defparam \from_ID[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X72_Y73_N23
+cycloneive_io_obuf \from_ID[7]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_ID[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_ID[7]~output .bus_hold = "false";
+defparam \from_ID[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X113_Y73_N2
+cycloneive_io_obuf \from_PS[0]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[0]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[0]~output .bus_hold = "false";
+defparam \from_PS[0]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X96_Y0_N9
+cycloneive_io_obuf \from_PS[1]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[1]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[1]~output .bus_hold = "false";
+defparam \from_PS[1]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X107_Y73_N16
+cycloneive_io_obuf \from_PS[2]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[2]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[2]~output .bus_hold = "false";
+defparam \from_PS[2]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X79_Y0_N2
+cycloneive_io_obuf \from_PS[3]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[3]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[3]~output .bus_hold = "false";
+defparam \from_PS[3]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X81_Y73_N9
+cycloneive_io_obuf \from_PS[4]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[4]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[4]~output .bus_hold = "false";
+defparam \from_PS[4]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X109_Y73_N2
+cycloneive_io_obuf \from_PS[5]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[5]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[5]~output .bus_hold = "false";
+defparam \from_PS[5]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X62_Y0_N16
+cycloneive_io_obuf \from_PS[6]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[6]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[6]~output .bus_hold = "false";
+defparam \from_PS[6]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOOBUF_X20_Y73_N16
+cycloneive_io_obuf \from_PS[7]~output (
+	.i(gnd),
+	.oe(vcc),
+	.seriesterminationcontrol(16'b0000000000000000),
+	.devoe(devoe),
+	.o(\from_PS[7]~output_o ),
+	.obar());
+// synopsys translate_off
+defparam \from_PS[7]~output .bus_hold = "false";
+defparam \from_PS[7]~output .open_drain_output = "false";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y36_N8
+cycloneive_io_ibuf \clk~input (
+	.i(clk),
+	.ibar(gnd),
+	.o(\clk~input_o ));
+// synopsys translate_off
+defparam \clk~input .bus_hold = "false";
+defparam \clk~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: CLKCTRL_G2
+cycloneive_clkctrl \clk~inputclkctrl (
+	.ena(vcc),
+	.inclk({vcc,vcc,vcc,\clk~input_o }),
+	.clkselect(2'b00),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.outclk(\clk~inputclkctrl_outclk ));
+// synopsys translate_off
+defparam \clk~inputclkctrl .clock_type = "global clock";
+defparam \clk~inputclkctrl .ena_register_mode = "none";
+// synopsys translate_on
+
+// Location: IOIBUF_X0_Y29_N22
+cycloneive_io_ibuf \reset~input (
+	.i(reset),
+	.ibar(gnd),
+	.o(\reset~input_o ));
+// synopsys translate_off
+defparam \reset~input .bus_hold = "false";
+defparam \reset~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: FF_X3_Y12_N17
+dffeas \sync_reset~reg0 (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\reset~input_o ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\sync_reset~reg0_q ),
+	.prn(vcc));
+// synopsys translate_off
+defparam \sync_reset~reg0 .is_wysiwyg = "true";
+defparam \sync_reset~reg0 .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N5
+dffeas \program_sequencer|pc[0] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[0]~1_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[0] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N4
+cycloneive_lcell_comb \program_sequencer|Add0~0 (
+// Equation(s):
+// \program_sequencer|Add0~0_combout  = \program_sequencer|pc [0] $ (VCC)
+// \program_sequencer|Add0~1  = CARRY(\program_sequencer|pc [0])
+
+	.dataa(gnd),
+	.datab(\program_sequencer|pc [0]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(gnd),
+	.combout(\program_sequencer|Add0~0_combout ),
+	.cout(\program_sequencer|Add0~1 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~0 .lut_mask = 16'h33CC;
+defparam \program_sequencer|Add0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: IOIBUF_X3_Y0_N1
+cycloneive_io_ibuf \zero_flag~input (
+	.i(zero_flag),
+	.ibar(gnd),
+	.o(\zero_flag~input_o ));
+// synopsys translate_off
+defparam \zero_flag~input .bus_hold = "false";
+defparam \zero_flag~input .simulate_z_as = "z";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N2
+cycloneive_lcell_comb \program_sequencer|pm_addr[7]~6 (
+// Equation(s):
+// \program_sequencer|pm_addr[7]~6_combout  = (!\instruction_decoder|Equal26~0_combout  & (!\sync_reset~reg0_q  & ((\zero_flag~input_o ) # (!\instruction_decoder|Equal27~0_combout ))))
+
+	.dataa(\zero_flag~input_o ),
+	.datab(\instruction_decoder|Equal27~0_combout ),
+	.datac(\instruction_decoder|Equal26~0_combout ),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[7]~6_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[7]~6 .lut_mask = 16'h000B;
+defparam \program_sequencer|pm_addr[7]~6 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N9
+dffeas \program_sequencer|pc[2] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[2]~3_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[2] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N7
+dffeas \program_sequencer|pc[1] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[1]~2_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[1] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N6
+cycloneive_lcell_comb \program_sequencer|Add0~2 (
+// Equation(s):
+// \program_sequencer|Add0~2_combout  = (\program_sequencer|pc [1] & (!\program_sequencer|Add0~1 )) # (!\program_sequencer|pc [1] & ((\program_sequencer|Add0~1 ) # (GND)))
+// \program_sequencer|Add0~3  = CARRY((!\program_sequencer|Add0~1 ) # (!\program_sequencer|pc [1]))
+
+	.dataa(\program_sequencer|pc [1]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\program_sequencer|Add0~1 ),
+	.combout(\program_sequencer|Add0~2_combout ),
+	.cout(\program_sequencer|Add0~3 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~2 .lut_mask = 16'h5A5F;
+defparam \program_sequencer|Add0~2 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N8
+cycloneive_lcell_comb \program_sequencer|Add0~4 (
+// Equation(s):
+// \program_sequencer|Add0~4_combout  = (\program_sequencer|pc [2] & (\program_sequencer|Add0~3  $ (GND))) # (!\program_sequencer|pc [2] & (!\program_sequencer|Add0~3  & VCC))
+// \program_sequencer|Add0~5  = CARRY((\program_sequencer|pc [2] & !\program_sequencer|Add0~3 ))
+
+	.dataa(gnd),
+	.datab(\program_sequencer|pc [2]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\program_sequencer|Add0~3 ),
+	.combout(\program_sequencer|Add0~4_combout ),
+	.cout(\program_sequencer|Add0~5 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~4 .lut_mask = 16'hC30C;
+defparam \program_sequencer|Add0~4 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N10
+cycloneive_lcell_comb \program_sequencer|Add0~6 (
+// Equation(s):
+// \program_sequencer|Add0~6_combout  = (\program_sequencer|pc [3] & (!\program_sequencer|Add0~5 )) # (!\program_sequencer|pc [3] & ((\program_sequencer|Add0~5 ) # (GND)))
+// \program_sequencer|Add0~7  = CARRY((!\program_sequencer|Add0~5 ) # (!\program_sequencer|pc [3]))
+
+	.dataa(\program_sequencer|pc [3]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\program_sequencer|Add0~5 ),
+	.combout(\program_sequencer|Add0~6_combout ),
+	.cout(\program_sequencer|Add0~7 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~6 .lut_mask = 16'h5A5F;
+defparam \program_sequencer|Add0~6 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N30
+cycloneive_lcell_comb \program_sequencer|pm_addr[3]~4 (
+// Equation(s):
+// \program_sequencer|pm_addr[3]~4_combout  = (\program_sequencer|Add0~6_combout  & (\program_sequencer|pm_addr[0]~0_combout  & (!\instruction_decoder|Equal26~0_combout  & \program_sequencer|LessThan0~2_combout )))
+
+	.dataa(\program_sequencer|Add0~6_combout ),
+	.datab(\program_sequencer|pm_addr[0]~0_combout ),
+	.datac(\instruction_decoder|Equal26~0_combout ),
+	.datad(\program_sequencer|LessThan0~2_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[3]~4_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[3]~4 .lut_mask = 16'h0800;
+defparam \program_sequencer|pm_addr[3]~4 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N11
+dffeas \program_sequencer|pc[3] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[3]~4_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[3] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N0
+cycloneive_lcell_comb \program_sequencer|LessThan0~0 (
+// Equation(s):
+// \program_sequencer|LessThan0~0_combout  = (((!\program_sequencer|pc [1]) # (!\program_sequencer|pc [2])) # (!\program_sequencer|pc [0])) # (!\program_sequencer|pc [3])
+
+	.dataa(\program_sequencer|pc [3]),
+	.datab(\program_sequencer|pc [0]),
+	.datac(\program_sequencer|pc [2]),
+	.datad(\program_sequencer|pc [1]),
+	.cin(gnd),
+	.combout(\program_sequencer|LessThan0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|LessThan0~0 .lut_mask = 16'h7FFF;
+defparam \program_sequencer|LessThan0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N4
+cycloneive_lcell_comb \program_sequencer|pm_addr[4]~7 (
+// Equation(s):
+// \program_sequencer|pm_addr[4]~7_combout  = (\program_sequencer|pm_addr[7]~6_combout  & (\program_sequencer|pm_addr[0]~0_combout  & ((\program_sequencer|LessThan0~1_combout ) # (\program_sequencer|LessThan0~0_combout ))))
+
+	.dataa(\program_sequencer|LessThan0~1_combout ),
+	.datab(\program_sequencer|pm_addr[7]~6_combout ),
+	.datac(\program_sequencer|pm_addr[0]~0_combout ),
+	.datad(\program_sequencer|LessThan0~0_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[4]~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[4]~7 .lut_mask = 16'hC080;
+defparam \program_sequencer|pm_addr[4]~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N12
+cycloneive_lcell_comb \program_sequencer|Add0~8 (
+// Equation(s):
+// \program_sequencer|Add0~8_combout  = (\program_sequencer|pc [4] & (\program_sequencer|Add0~7  $ (GND))) # (!\program_sequencer|pc [4] & (!\program_sequencer|Add0~7  & VCC))
+// \program_sequencer|Add0~9  = CARRY((\program_sequencer|pc [4] & !\program_sequencer|Add0~7 ))
+
+	.dataa(gnd),
+	.datab(\program_sequencer|pc [4]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\program_sequencer|Add0~7 ),
+	.combout(\program_sequencer|Add0~8_combout ),
+	.cout(\program_sequencer|Add0~9 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~8 .lut_mask = 16'hC30C;
+defparam \program_sequencer|Add0~8 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N24
+cycloneive_lcell_comb \program_sequencer|pm_addr[4]~5 (
+// Equation(s):
+// \program_sequencer|pm_addr[4]~5_combout  = (!\sync_reset~reg0_q  & ((\instruction_decoder|Equal26~0_combout ) # ((!\zero_flag~input_o  & \instruction_decoder|Equal27~0_combout ))))
+
+	.dataa(\zero_flag~input_o ),
+	.datab(\instruction_decoder|Equal27~0_combout ),
+	.datac(\instruction_decoder|Equal26~0_combout ),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[4]~5_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[4]~5 .lut_mask = 16'h00F4;
+defparam \program_sequencer|pm_addr[4]~5 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N17
+dffeas \program_sequencer|pc[6] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[6]~10_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[6] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N14
+cycloneive_lcell_comb \program_sequencer|Add0~10 (
+// Equation(s):
+// \program_sequencer|Add0~10_combout  = (\program_sequencer|pc [5] & (!\program_sequencer|Add0~9 )) # (!\program_sequencer|pc [5] & ((\program_sequencer|Add0~9 ) # (GND)))
+// \program_sequencer|Add0~11  = CARRY((!\program_sequencer|Add0~9 ) # (!\program_sequencer|pc [5]))
+
+	.dataa(\program_sequencer|pc [5]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\program_sequencer|Add0~9 ),
+	.combout(\program_sequencer|Add0~10_combout ),
+	.cout(\program_sequencer|Add0~11 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~10 .lut_mask = 16'h5A5F;
+defparam \program_sequencer|Add0~10 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N16
+cycloneive_lcell_comb \program_sequencer|Add0~12 (
+// Equation(s):
+// \program_sequencer|Add0~12_combout  = (\program_sequencer|pc [6] & (\program_sequencer|Add0~11  $ (GND))) # (!\program_sequencer|pc [6] & (!\program_sequencer|Add0~11  & VCC))
+// \program_sequencer|Add0~13  = CARRY((\program_sequencer|pc [6] & !\program_sequencer|Add0~11 ))
+
+	.dataa(gnd),
+	.datab(\program_sequencer|pc [6]),
+	.datac(gnd),
+	.datad(vcc),
+	.cin(\program_sequencer|Add0~11 ),
+	.combout(\program_sequencer|Add0~12_combout ),
+	.cout(\program_sequencer|Add0~13 ));
+// synopsys translate_off
+defparam \program_sequencer|Add0~12 .lut_mask = 16'hC30C;
+defparam \program_sequencer|Add0~12 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N3
+dffeas \program_sequencer|pc[7] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[7]~11_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[7] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N18
+cycloneive_lcell_comb \program_sequencer|Add0~14 (
+// Equation(s):
+// \program_sequencer|Add0~14_combout  = \program_sequencer|Add0~13  $ (\program_sequencer|pc [7])
+
+	.dataa(gnd),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\program_sequencer|pc [7]),
+	.cin(\program_sequencer|Add0~13 ),
+	.combout(\program_sequencer|Add0~14_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|Add0~14 .lut_mask = 16'h0FF0;
+defparam \program_sequencer|Add0~14 .sum_lutc_input = "cin";
+// synopsys translate_on
+
+// Location: M9K_X15_Y12_N0
+cycloneive_ram_block \program_memory|altsyncram_component|auto_generated|ram_block1a0 (
+	.portawe(vcc),
+	.portare(vcc),
+	.portaaddrstall(gnd),
+	.portbwe(gnd),
+	.portbre(vcc),
+	.portbaddrstall(gnd),
+	.clk0(!\clk~inputclkctrl_outclk ),
+	.clk1(gnd),
+	.ena0(vcc),
+	.ena1(vcc),
+	.ena2(vcc),
+	.ena3(vcc),
+	.clr0(gnd),
+	.clr1(gnd),
+	.portadatain(18'b000000000000000000),
+	.portaaddr({\program_sequencer|pm_addr[7]~11_combout ,\program_sequencer|pm_addr[6]~10_combout ,\program_sequencer|pm_addr[5]~9_combout ,\program_sequencer|pm_addr[4]~8_combout ,\program_sequencer|pm_addr[3]~4_combout ,\program_sequencer|pm_addr[2]~3_combout ,
+\program_sequencer|pm_addr[1]~2_combout ,\program_sequencer|pm_addr[0]~1_combout }),
+	.portabyteenamasks(1'b1),
+	.portbdatain(18'b000000000000000000),
+	.portbaddr(8'b00000000),
+	.portbbyteenamasks(1'b1),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.portadataout(\program_memory|altsyncram_component|auto_generated|ram_block1a0_PORTADATAOUT_bus ),
+	.portbdataout());
+// synopsys translate_off
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .data_interleave_offset_in_bits = 1;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .data_interleave_width_in_bits = 1;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .init_file = "CME341_Nov_2021_midterm_Q4.hex";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .init_file_layout = "port_a";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .logical_ram_name = "program_memory:program_memory|altsyncram:altsyncram_component|altsyncram_mib1:auto_generated|ALTSYNCRAM";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .operation_mode = "rom";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_address_clear = "none";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_address_width = 8;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_byte_enable_clock = "none";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_data_out_clear = "none";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_data_out_clock = "none";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_data_width = 18;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_first_address = 0;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_first_bit_number = 0;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_last_address = 255;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_logical_ram_depth = 256;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_logical_ram_width = 8;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_read_during_write_mode = "new_data_with_nbe_read";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_a_write_enable_clock = "none";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_b_address_width = 8;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .port_b_data_width = 18;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .ram_block_type = "M9K";
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .mem_init2 = 512'h00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .mem_init1 = 2048'h00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000;
+defparam \program_memory|altsyncram_component|auto_generated|ram_block1a0 .mem_init0 = 2048'h000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E10000000000000000000000000000000000000000000000000000000038400C20008C0001;
+// synopsys translate_on
+
+// Location: FF_X3_Y12_N15
+dffeas \instruction_decoder|ir[3] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [3]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [3]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[3] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[3] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N22
+cycloneive_lcell_comb \program_sequencer|pm_addr[7]~11 (
+// Equation(s):
+// \program_sequencer|pm_addr[7]~11_combout  = (\program_sequencer|pm_addr[4]~7_combout  & ((\program_sequencer|Add0~14_combout ) # ((\instruction_decoder|ir [3] & \program_sequencer|pm_addr[4]~5_combout )))) # (!\program_sequencer|pm_addr[4]~7_combout  & 
+// (((\instruction_decoder|ir [3] & \program_sequencer|pm_addr[4]~5_combout ))))
+
+	.dataa(\program_sequencer|pm_addr[4]~7_combout ),
+	.datab(\program_sequencer|Add0~14_combout ),
+	.datac(\instruction_decoder|ir [3]),
+	.datad(\program_sequencer|pm_addr[4]~5_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[7]~11_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[7]~11 .lut_mask = 16'hF888;
+defparam \program_sequencer|pm_addr[7]~11 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N21
+dffeas \instruction_decoder|ir[2] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [2]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [2]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[2] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[2] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N20
+cycloneive_lcell_comb \program_sequencer|pm_addr[6]~10 (
+// Equation(s):
+// \program_sequencer|pm_addr[6]~10_combout  = (\program_sequencer|pm_addr[4]~7_combout  & ((\program_sequencer|Add0~12_combout ) # ((\instruction_decoder|ir [2] & \program_sequencer|pm_addr[4]~5_combout )))) # (!\program_sequencer|pm_addr[4]~7_combout  & 
+// (((\instruction_decoder|ir [2] & \program_sequencer|pm_addr[4]~5_combout ))))
+
+	.dataa(\program_sequencer|pm_addr[4]~7_combout ),
+	.datab(\program_sequencer|Add0~12_combout ),
+	.datac(\instruction_decoder|ir [2]),
+	.datad(\program_sequencer|pm_addr[4]~5_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[6]~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[6]~10 .lut_mask = 16'hF888;
+defparam \program_sequencer|pm_addr[6]~10 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N25
+dffeas \instruction_decoder|ir[0] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [0]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [0]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[0] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[0] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N24
+cycloneive_lcell_comb \program_sequencer|pm_addr[4]~8 (
+// Equation(s):
+// \program_sequencer|pm_addr[4]~8_combout  = (\program_sequencer|Add0~8_combout  & ((\program_sequencer|pm_addr[4]~7_combout ) # ((\program_sequencer|pm_addr[4]~5_combout  & \instruction_decoder|ir [0])))) # (!\program_sequencer|Add0~8_combout  & 
+// (\program_sequencer|pm_addr[4]~5_combout  & (\instruction_decoder|ir [0])))
+
+	.dataa(\program_sequencer|Add0~8_combout ),
+	.datab(\program_sequencer|pm_addr[4]~5_combout ),
+	.datac(\instruction_decoder|ir [0]),
+	.datad(\program_sequencer|pm_addr[4]~7_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[4]~8_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[4]~8 .lut_mask = 16'hEAC0;
+defparam \program_sequencer|pm_addr[4]~8 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N13
+dffeas \program_sequencer|pc[4] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[4]~8_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[4] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N27
+dffeas \instruction_decoder|ir[1] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [1]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [1]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[1] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[1] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N26
+cycloneive_lcell_comb \program_sequencer|pm_addr[5]~9 (
+// Equation(s):
+// \program_sequencer|pm_addr[5]~9_combout  = (\program_sequencer|pm_addr[4]~7_combout  & ((\program_sequencer|Add0~10_combout ) # ((\instruction_decoder|ir [1] & \program_sequencer|pm_addr[4]~5_combout )))) # (!\program_sequencer|pm_addr[4]~7_combout  & 
+// (((\instruction_decoder|ir [1] & \program_sequencer|pm_addr[4]~5_combout ))))
+
+	.dataa(\program_sequencer|pm_addr[4]~7_combout ),
+	.datab(\program_sequencer|Add0~10_combout ),
+	.datac(\instruction_decoder|ir [1]),
+	.datad(\program_sequencer|pm_addr[4]~5_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[5]~9_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[5]~9 .lut_mask = 16'hF888;
+defparam \program_sequencer|pm_addr[5]~9 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X2_Y12_N15
+dffeas \program_sequencer|pc[5] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_sequencer|pm_addr[5]~9_combout ),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\program_sequencer|pc [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \program_sequencer|pc[5] .is_wysiwyg = "true";
+defparam \program_sequencer|pc[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N2
+cycloneive_lcell_comb \program_sequencer|LessThan0~1 (
+// Equation(s):
+// \program_sequencer|LessThan0~1_combout  = (((!\program_sequencer|pc [6]) # (!\program_sequencer|pc [7])) # (!\program_sequencer|pc [4])) # (!\program_sequencer|pc [5])
+
+	.dataa(\program_sequencer|pc [5]),
+	.datab(\program_sequencer|pc [4]),
+	.datac(\program_sequencer|pc [7]),
+	.datad(\program_sequencer|pc [6]),
+	.cin(gnd),
+	.combout(\program_sequencer|LessThan0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|LessThan0~1 .lut_mask = 16'h7FFF;
+defparam \program_sequencer|LessThan0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N18
+cycloneive_lcell_comb \program_sequencer|LessThan0~2 (
+// Equation(s):
+// \program_sequencer|LessThan0~2_combout  = (\program_sequencer|LessThan0~1_combout ) # (\program_sequencer|LessThan0~0_combout )
+
+	.dataa(\program_sequencer|LessThan0~1_combout ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\program_sequencer|LessThan0~0_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|LessThan0~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|LessThan0~2 .lut_mask = 16'hFFAA;
+defparam \program_sequencer|LessThan0~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N30
+cycloneive_lcell_comb \program_sequencer|pm_addr[2]~3 (
+// Equation(s):
+// \program_sequencer|pm_addr[2]~3_combout  = (\program_sequencer|pm_addr[0]~0_combout  & (\program_sequencer|LessThan0~2_combout  & (!\instruction_decoder|Equal26~0_combout  & \program_sequencer|Add0~4_combout )))
+
+	.dataa(\program_sequencer|pm_addr[0]~0_combout ),
+	.datab(\program_sequencer|LessThan0~2_combout ),
+	.datac(\instruction_decoder|Equal26~0_combout ),
+	.datad(\program_sequencer|Add0~4_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[2]~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[2]~3 .lut_mask = 16'h0800;
+defparam \program_sequencer|pm_addr[2]~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X3_Y12_N23
+dffeas \instruction_decoder|ir[6] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [6]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [6]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[6] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[6] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X3_Y12_N1
+dffeas \instruction_decoder|ir[5] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [5]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [5]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[5] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[5] .power_up = "low";
+// synopsys translate_on
+
+// Location: FF_X3_Y12_N11
+dffeas \instruction_decoder|ir[4] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [4]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [4]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[4] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[4] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N0
+cycloneive_lcell_comb \instruction_decoder|Equal26~0 (
+// Equation(s):
+// \instruction_decoder|Equal26~0_combout  = (\instruction_decoder|ir [7] & (\instruction_decoder|ir [6] & (\instruction_decoder|ir [5] & !\instruction_decoder|ir [4])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [6]),
+	.datac(\instruction_decoder|ir [5]),
+	.datad(\instruction_decoder|ir [4]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal26~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal26~0 .lut_mask = 16'h0080;
+defparam \instruction_decoder|Equal26~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N28
+cycloneive_lcell_comb \program_sequencer|pm_addr[1]~2 (
+// Equation(s):
+// \program_sequencer|pm_addr[1]~2_combout  = (!\instruction_decoder|Equal26~0_combout  & (\program_sequencer|Add0~2_combout  & (\program_sequencer|pm_addr[0]~0_combout  & \program_sequencer|LessThan0~2_combout )))
+
+	.dataa(\instruction_decoder|Equal26~0_combout ),
+	.datab(\program_sequencer|Add0~2_combout ),
+	.datac(\program_sequencer|pm_addr[0]~0_combout ),
+	.datad(\program_sequencer|LessThan0~2_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[1]~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[1]~2 .lut_mask = 16'h4000;
+defparam \program_sequencer|pm_addr[1]~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: FF_X3_Y12_N13
+dffeas \instruction_decoder|ir[7] (
+	.clk(\clk~inputclkctrl_outclk ),
+	.d(gnd),
+	.asdata(\program_memory|altsyncram_component|auto_generated|q_a [7]),
+	.clrn(vcc),
+	.aload(gnd),
+	.sclr(gnd),
+	.sload(vcc),
+	.ena(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.q(\instruction_decoder|ir [7]),
+	.prn(vcc));
+// synopsys translate_off
+defparam \instruction_decoder|ir[7] .is_wysiwyg = "true";
+defparam \instruction_decoder|ir[7] .power_up = "low";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N10
+cycloneive_lcell_comb \instruction_decoder|Equal27~0 (
+// Equation(s):
+// \instruction_decoder|Equal27~0_combout  = (\instruction_decoder|ir [7] & (\instruction_decoder|ir [5] & (\instruction_decoder|ir [4] & \instruction_decoder|ir [6])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [5]),
+	.datac(\instruction_decoder|ir [4]),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal27~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal27~0 .lut_mask = 16'h8000;
+defparam \instruction_decoder|Equal27~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N16
+cycloneive_lcell_comb \program_sequencer|pm_addr[0]~0 (
+// Equation(s):
+// \program_sequencer|pm_addr[0]~0_combout  = (!\sync_reset~reg0_q  & ((\zero_flag~input_o ) # (!\instruction_decoder|Equal27~0_combout )))
+
+	.dataa(\zero_flag~input_o ),
+	.datab(\instruction_decoder|Equal27~0_combout ),
+	.datac(\sync_reset~reg0_q ),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[0]~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[0]~0 .lut_mask = 16'h0B0B;
+defparam \program_sequencer|pm_addr[0]~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X2_Y12_N28
+cycloneive_lcell_comb \program_sequencer|pm_addr[0]~1 (
+// Equation(s):
+// \program_sequencer|pm_addr[0]~1_combout  = (\program_sequencer|Add0~0_combout  & (\program_sequencer|pm_addr[0]~0_combout  & (!\instruction_decoder|Equal26~0_combout  & \program_sequencer|LessThan0~2_combout )))
+
+	.dataa(\program_sequencer|Add0~0_combout ),
+	.datab(\program_sequencer|pm_addr[0]~0_combout ),
+	.datac(\instruction_decoder|Equal26~0_combout ),
+	.datad(\program_sequencer|LessThan0~2_combout ),
+	.cin(gnd),
+	.combout(\program_sequencer|pm_addr[0]~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \program_sequencer|pm_addr[0]~1 .lut_mask = 16'h0800;
+defparam \program_sequencer|pm_addr[0]~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N8
+cycloneive_lcell_comb \instruction_decoder|jmp~0 (
+// Equation(s):
+// \instruction_decoder|jmp~0_combout  = (!\sync_reset~reg0_q  & \instruction_decoder|Equal26~0_combout )
+
+	.dataa(gnd),
+	.datab(\sync_reset~reg0_q ),
+	.datac(\instruction_decoder|Equal26~0_combout ),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\instruction_decoder|jmp~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|jmp~0 .lut_mask = 16'h3030;
+defparam \instruction_decoder|jmp~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N0
+cycloneive_lcell_comb \instruction_decoder|jmp_nz~0 (
+// Equation(s):
+// \instruction_decoder|jmp_nz~0_combout  = (!\sync_reset~reg0_q  & \instruction_decoder|Equal27~0_combout )
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(gnd),
+	.datac(\instruction_decoder|Equal27~0_combout ),
+	.datad(gnd),
+	.cin(gnd),
+	.combout(\instruction_decoder|jmp_nz~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|jmp_nz~0 .lut_mask = 16'h5050;
+defparam \instruction_decoder|jmp_nz~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y19_N16
+cycloneive_lcell_comb \instruction_decoder|x_sel~0 (
+// Equation(s):
+// \instruction_decoder|x_sel~0_combout  = (\instruction_decoder|ir [4] & !\sync_reset~reg0_q )
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\instruction_decoder|x_sel~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|x_sel~0 .lut_mask = 16'h00AA;
+defparam \instruction_decoder|x_sel~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N0
+cycloneive_lcell_comb \instruction_decoder|y_sel~0 (
+// Equation(s):
+// \instruction_decoder|y_sel~0_combout  = (!\sync_reset~reg0_q  & \instruction_decoder|ir [3])
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(gnd),
+	.datac(gnd),
+	.datad(\instruction_decoder|ir [3]),
+	.cin(gnd),
+	.combout(\instruction_decoder|y_sel~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|y_sel~0 .lut_mask = 16'h5500;
+defparam \instruction_decoder|y_sel~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N12
+cycloneive_lcell_comb \instruction_decoder|i_sel~7 (
+// Equation(s):
+// \instruction_decoder|i_sel~7_combout  = (\instruction_decoder|ir [4] & (\instruction_decoder|ir [7] & (\instruction_decoder|ir [5] $ (\instruction_decoder|ir [6])))) # (!\instruction_decoder|ir [4] & (\instruction_decoder|ir [6] & (\instruction_decoder|ir 
+// [5] $ (\instruction_decoder|ir [7]))))
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(\instruction_decoder|ir [5]),
+	.datac(\instruction_decoder|ir [7]),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|i_sel~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|i_sel~7 .lut_mask = 16'h3480;
+defparam \instruction_decoder|i_sel~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N22
+cycloneive_lcell_comb \instruction_decoder|i_sel~8 (
+// Equation(s):
+// \instruction_decoder|i_sel~8_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|i_sel~7_combout  & ((\instruction_decoder|ir [6]) # (!\instruction_decoder|ir [3]))))
+
+	.dataa(\instruction_decoder|ir [3]),
+	.datab(\instruction_decoder|i_sel~7_combout ),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\instruction_decoder|i_sel~8_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|i_sel~8 .lut_mask = 16'hFFC4;
+defparam \instruction_decoder|i_sel~8 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N20
+cycloneive_lcell_comb \instruction_decoder|Equal0~0 (
+// Equation(s):
+// \instruction_decoder|Equal0~0_combout  = (\instruction_decoder|ir [4] & (\instruction_decoder|ir [1] & (\instruction_decoder|ir [0] $ (!\instruction_decoder|ir [3])))) # (!\instruction_decoder|ir [4] & (!\instruction_decoder|ir [1] & 
+// (\instruction_decoder|ir [0] $ (!\instruction_decoder|ir [3]))))
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(\instruction_decoder|ir [0]),
+	.datac(\instruction_decoder|ir [1]),
+	.datad(\instruction_decoder|ir [3]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal0~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal0~0 .lut_mask = 16'h8421;
+defparam \instruction_decoder|Equal0~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N6
+cycloneive_lcell_comb \instruction_decoder|Equal0~1 (
+// Equation(s):
+// \instruction_decoder|Equal0~1_combout  = (\instruction_decoder|Equal0~0_combout  & (\instruction_decoder|ir [2] $ (!\instruction_decoder|ir [5])))
+
+	.dataa(gnd),
+	.datab(\instruction_decoder|Equal0~0_combout ),
+	.datac(\instruction_decoder|ir [2]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal0~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal0~1 .lut_mask = 16'hC00C;
+defparam \instruction_decoder|Equal0~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N24
+cycloneive_lcell_comb \instruction_decoder|always2~0 (
+// Equation(s):
+// \instruction_decoder|always2~0_combout  = (\instruction_decoder|Equal0~1_combout  & ((\instruction_decoder|ir [1]) # ((\instruction_decoder|ir [0]) # (!\instruction_decoder|ir [2]))))
+
+	.dataa(\instruction_decoder|Equal0~1_combout ),
+	.datab(\instruction_decoder|ir [1]),
+	.datac(\instruction_decoder|ir [2]),
+	.datad(\instruction_decoder|ir [0]),
+	.cin(gnd),
+	.combout(\instruction_decoder|always2~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|always2~0 .lut_mask = 16'hAA8A;
+defparam \instruction_decoder|always2~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N26
+cycloneive_lcell_comb \instruction_decoder|source_sel[2]~17 (
+// Equation(s):
+// \instruction_decoder|source_sel[2]~17_combout  = (!\sync_reset~reg0_q  & (\instruction_decoder|ir [7] & !\instruction_decoder|ir [6]))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|ir [7]),
+	.datac(gnd),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[2]~17_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[2]~17 .lut_mask = 16'h0044;
+defparam \instruction_decoder|source_sel[2]~17 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N10
+cycloneive_lcell_comb \instruction_decoder|source_sel[0]~20 (
+// Equation(s):
+// \instruction_decoder|source_sel[0]~20_combout  = (\instruction_decoder|source_sel[2]~17_combout  & ((\instruction_decoder|always2~0_combout ) # ((!\instruction_decoder|Equal0~1_combout  & \instruction_decoder|ir [0]))))
+
+	.dataa(\instruction_decoder|Equal0~1_combout ),
+	.datab(\instruction_decoder|always2~0_combout ),
+	.datac(\instruction_decoder|source_sel[2]~17_combout ),
+	.datad(\instruction_decoder|ir [0]),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[0]~20_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[0]~20 .lut_mask = 16'hD0C0;
+defparam \instruction_decoder|source_sel[0]~20 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N2
+cycloneive_lcell_comb \instruction_decoder|source_sel[1]~18 (
+// Equation(s):
+// \instruction_decoder|source_sel[1]~18_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|ir [7] & \instruction_decoder|ir [6]))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|ir [7]),
+	.datac(gnd),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[1]~18_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[1]~18 .lut_mask = 16'hEEAA;
+defparam \instruction_decoder|source_sel[1]~18 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N12
+cycloneive_lcell_comb \instruction_decoder|source_sel[1]~19 (
+// Equation(s):
+// \instruction_decoder|source_sel[1]~19_combout  = (\instruction_decoder|source_sel[1]~18_combout ) # ((!\instruction_decoder|Equal0~1_combout  & (\instruction_decoder|ir [1] & \instruction_decoder|ir [7])))
+
+	.dataa(\instruction_decoder|Equal0~1_combout ),
+	.datab(\instruction_decoder|ir [1]),
+	.datac(\instruction_decoder|ir [7]),
+	.datad(\instruction_decoder|source_sel[1]~18_combout ),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[1]~19_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[1]~19 .lut_mask = 16'hFF40;
+defparam \instruction_decoder|source_sel[1]~19 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N30
+cycloneive_lcell_comb \instruction_decoder|source_sel[2]~10 (
+// Equation(s):
+// \instruction_decoder|source_sel[2]~10_combout  = (\instruction_decoder|ir [4] & ((\instruction_decoder|ir [0] $ (\instruction_decoder|ir [3])) # (!\instruction_decoder|ir [1]))) # (!\instruction_decoder|ir [4] & (((\instruction_decoder|ir [1]) # 
+// (!\instruction_decoder|ir [3])) # (!\instruction_decoder|ir [0])))
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(\instruction_decoder|ir [0]),
+	.datac(\instruction_decoder|ir [1]),
+	.datad(\instruction_decoder|ir [3]),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[2]~10_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[2]~10 .lut_mask = 16'h7BDF;
+defparam \instruction_decoder|source_sel[2]~10 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N18
+cycloneive_lcell_comb \instruction_decoder|source_sel[2]~7 (
+// Equation(s):
+// \instruction_decoder|source_sel[2]~7_combout  = (!\instruction_decoder|ir [6] & ((\instruction_decoder|source_sel[2]~10_combout ) # (!\instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [6]),
+	.datab(gnd),
+	.datac(\instruction_decoder|source_sel[2]~10_combout ),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[2]~7_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[2]~7 .lut_mask = 16'h5055;
+defparam \instruction_decoder|source_sel[2]~7 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N16
+cycloneive_lcell_comb \instruction_decoder|source_sel[2]~22 (
+// Equation(s):
+// \instruction_decoder|source_sel[2]~22_combout  = (!\sync_reset~reg0_q  & (\instruction_decoder|ir [2] & (\instruction_decoder|ir [7] & \instruction_decoder|source_sel[2]~7_combout )))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|ir [2]),
+	.datac(\instruction_decoder|ir [7]),
+	.datad(\instruction_decoder|source_sel[2]~7_combout ),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[2]~22_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[2]~22 .lut_mask = 16'h4000;
+defparam \instruction_decoder|source_sel[2]~22 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N4
+cycloneive_lcell_comb \instruction_decoder|source_sel[3]~21 (
+// Equation(s):
+// \instruction_decoder|source_sel[3]~21_combout  = (\sync_reset~reg0_q ) # (((\instruction_decoder|ir [6]) # (\instruction_decoder|always2~0_combout )) # (!\instruction_decoder|ir [7]))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|ir [7]),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\instruction_decoder|always2~0_combout ),
+	.cin(gnd),
+	.combout(\instruction_decoder|source_sel[3]~21_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|source_sel[3]~21 .lut_mask = 16'hFFFB;
+defparam \instruction_decoder|source_sel[3]~21 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N28
+cycloneive_lcell_comb \instruction_decoder|Equal8~0 (
+// Equation(s):
+// \instruction_decoder|Equal8~0_combout  = (!\instruction_decoder|ir [7] & (!\instruction_decoder|ir [4] & (!\instruction_decoder|ir [6] & !\instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [4]),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal8~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal8~0 .lut_mask = 16'h0001;
+defparam \instruction_decoder|Equal8~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N30
+cycloneive_lcell_comb \instruction_decoder|Equal9~0 (
+// Equation(s):
+// \instruction_decoder|Equal9~0_combout  = (\instruction_decoder|ir [7] & (!\instruction_decoder|ir [6] & (!\instruction_decoder|ir [3] & !\instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [6]),
+	.datac(\instruction_decoder|ir [3]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal9~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal9~0 .lut_mask = 16'h0002;
+defparam \instruction_decoder|Equal9~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N16
+cycloneive_lcell_comb \instruction_decoder|reg_en[0]~31 (
+// Equation(s):
+// \instruction_decoder|reg_en[0]~31_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|Equal8~0_combout ) # ((\instruction_decoder|Equal9~0_combout  & !\instruction_decoder|ir [4])))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|Equal8~0_combout ),
+	.datac(\instruction_decoder|Equal9~0_combout ),
+	.datad(\instruction_decoder|ir [4]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[0]~31_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[0]~31 .lut_mask = 16'hEEFE;
+defparam \instruction_decoder|reg_en[0]~31 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N12
+cycloneive_lcell_comb \instruction_decoder|Equal9~1 (
+// Equation(s):
+// \instruction_decoder|Equal9~1_combout  = (\instruction_decoder|ir [7] & (!\instruction_decoder|ir [6] & (\instruction_decoder|ir [3] & !\instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [6]),
+	.datac(\instruction_decoder|ir [3]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal9~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal9~1 .lut_mask = 16'h0020;
+defparam \instruction_decoder|Equal9~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N26
+cycloneive_lcell_comb \instruction_decoder|Equal8~1 (
+// Equation(s):
+// \instruction_decoder|Equal8~1_combout  = (!\instruction_decoder|ir [7] & (\instruction_decoder|ir [4] & (!\instruction_decoder|ir [6] & !\instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [4]),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal8~1_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal8~1 .lut_mask = 16'h0004;
+defparam \instruction_decoder|Equal8~1 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N14
+cycloneive_lcell_comb \instruction_decoder|reg_en[1]~32 (
+// Equation(s):
+// \instruction_decoder|reg_en[1]~32_combout  = (\instruction_decoder|Equal8~1_combout ) # ((\sync_reset~reg0_q ) # ((\instruction_decoder|Equal9~1_combout  & !\instruction_decoder|ir [4])))
+
+	.dataa(\instruction_decoder|Equal9~1_combout ),
+	.datab(\instruction_decoder|ir [4]),
+	.datac(\instruction_decoder|Equal8~1_combout ),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[1]~32_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[1]~32 .lut_mask = 16'hFFF2;
+defparam \instruction_decoder|reg_en[1]~32 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N8
+cycloneive_lcell_comb \instruction_decoder|Equal8~2 (
+// Equation(s):
+// \instruction_decoder|Equal8~2_combout  = (!\instruction_decoder|ir [7] & (!\instruction_decoder|ir [4] & (!\instruction_decoder|ir [6] & \instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [4]),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal8~2_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal8~2 .lut_mask = 16'h0100;
+defparam \instruction_decoder|Equal8~2 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N18
+cycloneive_lcell_comb \instruction_decoder|reg_en[2]~33 (
+// Equation(s):
+// \instruction_decoder|reg_en[2]~33_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|Equal8~2_combout ) # ((\instruction_decoder|Equal9~0_combout  & \instruction_decoder|ir [4])))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|Equal8~2_combout ),
+	.datac(\instruction_decoder|Equal9~0_combout ),
+	.datad(\instruction_decoder|ir [4]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[2]~33_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[2]~33 .lut_mask = 16'hFEEE;
+defparam \instruction_decoder|reg_en[2]~33 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N20
+cycloneive_lcell_comb \instruction_decoder|Equal8~3 (
+// Equation(s):
+// \instruction_decoder|Equal8~3_combout  = (!\instruction_decoder|ir [7] & (\instruction_decoder|ir [4] & (!\instruction_decoder|ir [6] & \instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [4]),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal8~3_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal8~3 .lut_mask = 16'h0400;
+defparam \instruction_decoder|Equal8~3 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N6
+cycloneive_lcell_comb \instruction_decoder|reg_en[3]~34 (
+// Equation(s):
+// \instruction_decoder|reg_en[3]~34_combout  = (\instruction_decoder|Equal8~3_combout ) # ((\sync_reset~reg0_q ) # ((\instruction_decoder|Equal9~1_combout  & \instruction_decoder|ir [4])))
+
+	.dataa(\instruction_decoder|Equal9~1_combout ),
+	.datab(\instruction_decoder|Equal8~3_combout ),
+	.datac(\instruction_decoder|ir [4]),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[3]~34_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[3]~34 .lut_mask = 16'hFFEC;
+defparam \instruction_decoder|reg_en[3]~34 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N10
+cycloneive_lcell_comb \instruction_decoder|reg_en[4]~30 (
+// Equation(s):
+// \instruction_decoder|reg_en[4]~30_combout  = (!\sync_reset~reg0_q  & ((\instruction_decoder|ir [5]) # ((!\instruction_decoder|ir [7]) # (!\instruction_decoder|ir [6]))))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|ir [5]),
+	.datac(\instruction_decoder|ir [6]),
+	.datad(\instruction_decoder|ir [7]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[4]~30_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[4]~30 .lut_mask = 16'h4555;
+defparam \instruction_decoder|reg_en[4]~30 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N14
+cycloneive_lcell_comb \instruction_decoder|reg_en[5]~40 (
+// Equation(s):
+// \instruction_decoder|reg_en[5]~40_combout  = (\instruction_decoder|ir [4] & (!\instruction_decoder|ir [5] & ((!\instruction_decoder|ir [7])))) # (!\instruction_decoder|ir [4] & (\instruction_decoder|ir [5] & (\instruction_decoder|ir [3] & 
+// \instruction_decoder|ir [7])))
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(\instruction_decoder|ir [5]),
+	.datac(\instruction_decoder|ir [3]),
+	.datad(\instruction_decoder|ir [7]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[5]~40_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[5]~40 .lut_mask = 16'h4022;
+defparam \instruction_decoder|reg_en[5]~40 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N6
+cycloneive_lcell_comb \instruction_decoder|reg_en[5]~41 (
+// Equation(s):
+// \instruction_decoder|reg_en[5]~41_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|reg_en[5]~40_combout  & (\instruction_decoder|ir [7] $ (\instruction_decoder|ir [6]))))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\sync_reset~reg0_q ),
+	.datac(\instruction_decoder|reg_en[5]~40_combout ),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[5]~41_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[5]~41 .lut_mask = 16'hDCEC;
+defparam \instruction_decoder|reg_en[5]~41 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N22
+cycloneive_lcell_comb \instruction_decoder|reg_en[6]~35 (
+// Equation(s):
+// \instruction_decoder|reg_en[6]~35_combout  = (!\instruction_decoder|ir [6] & (\instruction_decoder|ir [1] & (\instruction_decoder|ir [2] & \instruction_decoder|ir [0])))
+
+	.dataa(\instruction_decoder|ir [6]),
+	.datab(\instruction_decoder|ir [1]),
+	.datac(\instruction_decoder|ir [2]),
+	.datad(\instruction_decoder|ir [0]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[6]~35_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[6]~35 .lut_mask = 16'h4000;
+defparam \instruction_decoder|reg_en[6]~35 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N28
+cycloneive_lcell_comb \instruction_decoder|reg_en[6]~38 (
+// Equation(s):
+// \instruction_decoder|reg_en[6]~38_combout  = (\instruction_decoder|ir [6] & ((\instruction_decoder|ir [5] $ (\instruction_decoder|ir [7])))) # (!\instruction_decoder|ir [6] & (\instruction_decoder|ir [4] & (\instruction_decoder|ir [5] & 
+// \instruction_decoder|ir [7])))
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(\instruction_decoder|ir [5]),
+	.datac(\instruction_decoder|ir [7]),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[6]~38_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[6]~38 .lut_mask = 16'h3C80;
+defparam \instruction_decoder|reg_en[6]~38 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N14
+cycloneive_lcell_comb \instruction_decoder|reg_en[6]~39 (
+// Equation(s):
+// \instruction_decoder|reg_en[6]~39_combout  = (\instruction_decoder|reg_en[6]~38_combout ) # ((\sync_reset~reg0_q ) # ((\instruction_decoder|reg_en[6]~35_combout  & \instruction_decoder|ir [7])))
+
+	.dataa(\instruction_decoder|reg_en[6]~35_combout ),
+	.datab(\instruction_decoder|reg_en[6]~38_combout ),
+	.datac(\instruction_decoder|ir [7]),
+	.datad(\sync_reset~reg0_q ),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[6]~39_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[6]~39 .lut_mask = 16'hFFEC;
+defparam \instruction_decoder|reg_en[6]~39 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N26
+cycloneive_lcell_comb \instruction_decoder|reg_en[7]~12 (
+// Equation(s):
+// \instruction_decoder|reg_en[7]~12_combout  = (\instruction_decoder|ir [7] & (\instruction_decoder|ir [3] & !\instruction_decoder|ir [6])) # (!\instruction_decoder|ir [7] & ((\instruction_decoder|ir [6])))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(gnd),
+	.datac(\instruction_decoder|ir [3]),
+	.datad(\instruction_decoder|ir [6]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[7]~12_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[7]~12 .lut_mask = 16'h55A0;
+defparam \instruction_decoder|reg_en[7]~12 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X3_Y12_N20
+cycloneive_lcell_comb \instruction_decoder|reg_en[7]~36 (
+// Equation(s):
+// \instruction_decoder|reg_en[7]~36_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|ir [4] & (\instruction_decoder|reg_en[7]~12_combout  & \instruction_decoder|ir [5])))
+
+	.dataa(\instruction_decoder|ir [4]),
+	.datab(\sync_reset~reg0_q ),
+	.datac(\instruction_decoder|reg_en[7]~12_combout ),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[7]~36_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[7]~36 .lut_mask = 16'hECCC;
+defparam \instruction_decoder|reg_en[7]~36 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N24
+cycloneive_lcell_comb \instruction_decoder|reg_en[8]~20 (
+// Equation(s):
+// \instruction_decoder|reg_en[8]~20_combout  = (\instruction_decoder|ir [7] & (!\instruction_decoder|ir [6] & (!\instruction_decoder|ir [3] & \instruction_decoder|ir [5]))) # (!\instruction_decoder|ir [7] & (\instruction_decoder|ir [6] & 
+// ((!\instruction_decoder|ir [5]))))
+
+	.dataa(\instruction_decoder|ir [7]),
+	.datab(\instruction_decoder|ir [6]),
+	.datac(\instruction_decoder|ir [3]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[8]~20_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[8]~20 .lut_mask = 16'h0244;
+defparam \instruction_decoder|reg_en[8]~20 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y14_N2
+cycloneive_lcell_comb \instruction_decoder|reg_en[8]~37 (
+// Equation(s):
+// \instruction_decoder|reg_en[8]~37_combout  = (\sync_reset~reg0_q ) # ((\instruction_decoder|reg_en[8]~20_combout  & !\instruction_decoder|ir [4]))
+
+	.dataa(\sync_reset~reg0_q ),
+	.datab(\instruction_decoder|reg_en[8]~20_combout ),
+	.datac(gnd),
+	.datad(\instruction_decoder|ir [4]),
+	.cin(gnd),
+	.combout(\instruction_decoder|reg_en[8]~37_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|reg_en[8]~37 .lut_mask = 16'hAAEE;
+defparam \instruction_decoder|reg_en[8]~37 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+// Location: LCCOMB_X1_Y17_N8
+cycloneive_lcell_comb \instruction_decoder|Equal21~0 (
+// Equation(s):
+// \instruction_decoder|Equal21~0_combout  = (\instruction_decoder|ir [6] & (\instruction_decoder|ir [7] & !\instruction_decoder|ir [5]))
+
+	.dataa(\instruction_decoder|ir [6]),
+	.datab(gnd),
+	.datac(\instruction_decoder|ir [7]),
+	.datad(\instruction_decoder|ir [5]),
+	.cin(gnd),
+	.combout(\instruction_decoder|Equal21~0_combout ),
+	.cout());
+// synopsys translate_off
+defparam \instruction_decoder|Equal21~0 .lut_mask = 16'h00A0;
+defparam \instruction_decoder|Equal21~0 .sum_lutc_input = "datac";
+// synopsys translate_on
+
+assign sync_reset = \sync_reset~output_o ;
+
+assign pm_address[0] = \pm_address[0]~output_o ;
+
+assign pm_address[1] = \pm_address[1]~output_o ;
+
+assign pm_address[2] = \pm_address[2]~output_o ;
+
+assign pm_address[3] = \pm_address[3]~output_o ;
+
+assign pm_address[4] = \pm_address[4]~output_o ;
+
+assign pm_address[5] = \pm_address[5]~output_o ;
+
+assign pm_address[6] = \pm_address[6]~output_o ;
+
+assign pm_address[7] = \pm_address[7]~output_o ;
+
+assign pm_data[0] = \pm_data[0]~output_o ;
+
+assign pm_data[1] = \pm_data[1]~output_o ;
+
+assign pm_data[2] = \pm_data[2]~output_o ;
+
+assign pm_data[3] = \pm_data[3]~output_o ;
+
+assign pm_data[4] = \pm_data[4]~output_o ;
+
+assign pm_data[5] = \pm_data[5]~output_o ;
+
+assign pm_data[6] = \pm_data[6]~output_o ;
+
+assign pm_data[7] = \pm_data[7]~output_o ;
+
+assign jump = \jump~output_o ;
+
+assign conditional_jump = \conditional_jump~output_o ;
+
+assign x_mux_select = \x_mux_select~output_o ;
+
+assign y_mux_select = \y_mux_select~output_o ;
+
+assign i_mux_select = \i_mux_select~output_o ;
+
+assign source_register_select[0] = \source_register_select[0]~output_o ;
+
+assign source_register_select[1] = \source_register_select[1]~output_o ;
+
+assign source_register_select[2] = \source_register_select[2]~output_o ;
+
+assign source_register_select[3] = \source_register_select[3]~output_o ;
+
+assign LS_nibble_of_ir[0] = \LS_nibble_of_ir[0]~output_o ;
+
+assign LS_nibble_of_ir[1] = \LS_nibble_of_ir[1]~output_o ;
+
+assign LS_nibble_of_ir[2] = \LS_nibble_of_ir[2]~output_o ;
+
+assign LS_nibble_of_ir[3] = \LS_nibble_of_ir[3]~output_o ;
+
+assign register_enables[0] = \register_enables[0]~output_o ;
+
+assign register_enables[1] = \register_enables[1]~output_o ;
+
+assign register_enables[2] = \register_enables[2]~output_o ;
+
+assign register_enables[3] = \register_enables[3]~output_o ;
+
+assign register_enables[4] = \register_enables[4]~output_o ;
+
+assign register_enables[5] = \register_enables[5]~output_o ;
+
+assign register_enables[6] = \register_enables[6]~output_o ;
+
+assign register_enables[7] = \register_enables[7]~output_o ;
+
+assign register_enables[8] = \register_enables[8]~output_o ;
+
+assign pc[0] = \pc[0]~output_o ;
+
+assign pc[1] = \pc[1]~output_o ;
+
+assign pc[2] = \pc[2]~output_o ;
+
+assign pc[3] = \pc[3]~output_o ;
+
+assign pc[4] = \pc[4]~output_o ;
+
+assign pc[5] = \pc[5]~output_o ;
+
+assign pc[6] = \pc[6]~output_o ;
+
+assign pc[7] = \pc[7]~output_o ;
+
+assign instr_register[0] = \instr_register[0]~output_o ;
+
+assign instr_register[1] = \instr_register[1]~output_o ;
+
+assign instr_register[2] = \instr_register[2]~output_o ;
+
+assign instr_register[3] = \instr_register[3]~output_o ;
+
+assign instr_register[4] = \instr_register[4]~output_o ;
+
+assign instr_register[5] = \instr_register[5]~output_o ;
+
+assign instr_register[6] = \instr_register[6]~output_o ;
+
+assign instr_register[7] = \instr_register[7]~output_o ;
+
+assign from_ID[0] = \from_ID[0]~output_o ;
+
+assign from_ID[1] = \from_ID[1]~output_o ;
+
+assign from_ID[2] = \from_ID[2]~output_o ;
+
+assign from_ID[3] = \from_ID[3]~output_o ;
+
+assign from_ID[4] = \from_ID[4]~output_o ;
+
+assign from_ID[5] = \from_ID[5]~output_o ;
+
+assign from_ID[6] = \from_ID[6]~output_o ;
+
+assign from_ID[7] = \from_ID[7]~output_o ;
+
+assign from_PS[0] = \from_PS[0]~output_o ;
+
+assign from_PS[1] = \from_PS[1]~output_o ;
+
+assign from_PS[2] = \from_PS[2]~output_o ;
+
+assign from_PS[3] = \from_PS[3]~output_o ;
+
+assign from_PS[4] = \from_PS[4]~output_o ;
+
+assign from_PS[5] = \from_PS[5]~output_o ;
+
+assign from_PS[6] = \from_PS[6]~output_o ;
+
+assign from_PS[7] = \from_PS[7]~output_o ;
+
+endmodule
+
+module hard_block (
+
+	devpor,
+	devclrn,
+	devoe);
+
+// Design Ports Information
+// ~ALTERA_ASDO_DATA1~	=>  Location: PIN_F4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_FLASH_nCE_nCSO~	=>  Location: PIN_E2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_DCLK~	=>  Location: PIN_P3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_DATA0~	=>  Location: PIN_N7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+// ~ALTERA_nCEO~	=>  Location: PIN_P28,	 I/O Standard: 2.5 V,	 Current Strength: 8mA
+
+input 	devpor;
+input 	devclrn;
+input 	devoe;
+
+wire gnd;
+wire vcc;
+wire unknown;
+
+assign gnd = 1'b0;
+assign vcc = 1'b1;
+assign unknown = 1'bx;
+
+wire \~ALTERA_ASDO_DATA1~~padout ;
+wire \~ALTERA_FLASH_nCE_nCSO~~padout ;
+wire \~ALTERA_DATA0~~padout ;
+wire \~ALTERA_ASDO_DATA1~~ibuf_o ;
+wire \~ALTERA_FLASH_nCE_nCSO~~ibuf_o ;
+wire \~ALTERA_DATA0~~ibuf_o ;
+
+
+endmodule

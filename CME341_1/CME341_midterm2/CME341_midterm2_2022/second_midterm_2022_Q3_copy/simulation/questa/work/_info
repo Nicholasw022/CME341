@@ -1,0 +1,100 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+d/home/nyk438/engr-ece
+T_opt
+!i145 1
+!i144 0
+!s110 1794940267
+VaJeWl9H^AaA29lI_D8b:O2
+04 24 4 work second_midterm_testbench fast 0
+=1-b07b2523fefc-6afc9d6a-d6afa-37c5
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U3 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work -L altera_mf_ver -L altera_ver -L cycloneive_ver +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2025.2;82
+vhard_block
+Z3 2/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_quartus.vo
+Z4 !s110 1794940261
+!i10b 1
+!s100 o_c[WY=hDo=f=014f:B<23
+I_T`2_f>Si[z0cFZJB:W<M3
+Z5 d/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa
+Z6 w1794940236
+Z7 8/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_quartus.vo
+Z8 F/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_quartus.vo
+!i122 2
+L0 3723 34
+Z9 VDg1SIo80bB@j0V0VzS_@n1
+Z10 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z11 !s108 1794940261.000000
+Z12 !s107 /home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_quartus.vo|
+Z13 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_quartus.vo|
+!i113 0
+Z14 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vsecond_midterm_quartus
+R3
+R4
+!i10b 1
+!s100 VYnFjD4TYh>1d]LO]4]Na0
+IaIF<]9`n<cYMNl2z9@zBV0
+R5
+R6
+R7
+R8
+!i122 2
+L0 32 3690
+R9
+R10
+r1
+!s85 0
+31
+R11
+R12
+R13
+!i113 0
+R14
+R2
+vsecond_midterm_testbench
+2/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_testbench.v
+R4
+!i10b 1
+!s100 :B_2PfaYnC?bo81`o:z5=0
+Ih=^?5i<6TY5_MJh]?f4Nh3
+R5
+w1794599343
+8/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_testbench.v
+F/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_testbench.v
+!i122 3
+L0 2 135
+R9
+R10
+r1
+!s85 0
+31
+R11
+!s107 /home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_testbench.v|
+!s90 -reportprogress|300|-work|work|-vopt|-stats=none|/home/.engr-ece/nyk438/CME341/CME341_1/CME341_midterm2_2022/second_midterm_2022_Q3_copy/simulation/questa/second_midterm_testbench.v|
+!i113 0
+R14
+R2
