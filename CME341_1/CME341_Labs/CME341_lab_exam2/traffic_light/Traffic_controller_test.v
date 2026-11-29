@@ -48,7 +48,7 @@ module Traffic_controller_test (
 //
 //=============================================================================
 
-Traffic_Testbench  exam_test_bench( 			.clk(CLOCK_27),
+Traffic_Testbench_Exam  exam_test_bench( 			.clk(CLOCK_27),
 															.CLOCK_50(CLOCK_50),
 															.northbound_Hex(north_hex),
 															.north_walk_Hex(north_walk_hex),

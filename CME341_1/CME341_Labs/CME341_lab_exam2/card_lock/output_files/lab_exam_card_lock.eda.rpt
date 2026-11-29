@@ -1,5 +1,5 @@
 EDA Netlist Writer report for lab_exam_card_lock
-Mon Nov 23 19:02:23 2026
+Wed Nov 25 19:36:11 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
 
 
@@ -37,7 +37,7 @@ on the Quartus Prime software download page.
 +-------------------------------------------------------------------+
 ; EDA Netlist Writer Summary                                        ;
 +---------------------------+---------------------------------------+
-; EDA Netlist Writer Status ; Successful - Mon Nov 23 19:02:23 2026 ;
+; EDA Netlist Writer Status ; Successful - Wed Nov 25 19:36:11 2026 ;
 ; Revision Name             ; lab_exam_card_lock                    ;
 ; Top-level Entity Name     ; lab_exam_card_lock                    ;
 ; Family                    ; Cyclone IV E                          ;
@@ -81,13 +81,13 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime EDA Netlist Writer
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
-    Info: Processing started: Mon Nov 23 19:02:21 2026
+    Info: Processing started: Wed Nov 25 19:36:09 2026
 Info: Command: quartus_eda --read_settings_files=off --write_settings_files=off lab_exam_card_lock -c lab_exam_card_lock
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (204019): Generated file lab_exam_card_lock.vo in folder "/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/simulation/questa/" for EDA simulation tool
 Info: Quartus Prime EDA Netlist Writer was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 883 megabytes
-    Info: Processing ended: Mon Nov 23 19:02:23 2026
+    Info: Peak virtual memory: 886 megabytes
+    Info: Processing ended: Wed Nov 25 19:36:11 2026
     Info: Elapsed time: 00:00:02
     Info: Total CPU time (on all processors): 00:00:01
 

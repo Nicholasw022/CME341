@@ -1,0 +1,209 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "northbound_green",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_green",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_green",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_green",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_amber",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_amber",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_amber",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_amber",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_red",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_red",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_red",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_red",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_arrow[0]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_arrow[1]",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_walk_light[0]",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_walk_light[1]",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_walk_light[2]",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_walk_light[3]",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_walk_light[4]",
+					"strict" : false
+				},
+				{
+					"name" : "westbound_walk_light[5]",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_walk_light[0]",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_walk_light[1]",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_walk_light[2]",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_walk_light[3]",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_walk_light[4]",
+					"strict" : false
+				},
+				{
+					"name" : "eastbound_walk_light[5]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_walk_light[0]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_walk_light[1]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_walk_light[2]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_walk_light[3]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_walk_light[4]",
+					"strict" : false
+				},
+				{
+					"name" : "southbound_walk_light[5]",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_walk_light[0]",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_walk_light[1]",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_walk_light[2]",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_walk_light[3]",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_walk_light[4]",
+					"strict" : false
+				},
+				{
+					"name" : "northbound_walk_light[5]",
+					"strict" : false
+				},
+				{
+					"name" : "emergency_beacon",
+					"strict" : false
+				},
+				{
+					"name" : "reset_bar",
+					"strict" : false
+				},
+				{
+					"name" : "left_turn_request",
+					"strict" : false
+				},
+				{
+					"name" : "clk_27",
+					"strict" : false
+				},
+				{
+					"name" : "emergency_request",
+					"strict" : false
+				},
+				{
+					"name" : "Debug",
+					"strict" : false
+				},
+				{
+					"name" : "walk_request[0]",
+					"strict" : false
+				},
+				{
+					"name" : "walk_request[1]",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tms",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tck",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tdi",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tdo",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

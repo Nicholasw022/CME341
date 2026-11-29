@@ -1,5 +1,5 @@
 Flow report for lab_exam_traffic_light
-Mon Nov 23 22:10:28 2026
+Wed Nov 25 18:24:27 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
 
 
@@ -41,17 +41,17 @@ on the Quartus Prime software download page.
 +------------------------------------------------------------------------------------------+
 ; Flow Summary                                                                             ;
 +------------------------------------+-----------------------------------------------------+
-; Flow Status                        ; Successful - Mon Nov 23 22:10:28 2026               ;
+; Flow Status                        ; Successful - Wed Nov 25 18:24:27 2026               ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Standard Edition ;
 ; Revision Name                      ; lab_exam_traffic_light                              ;
 ; Top-level Entity Name              ; Traffic_controller_test                             ;
 ; Family                             ; Cyclone IV E                                        ;
 ; Device                             ; EP4CE115F29C7                                       ;
 ; Timing Models                      ; Final                                               ;
-; Total logic elements               ; 2,124 / 114,480 ( 2 % )                             ;
-;     Total combinational functions  ; 1,688 / 114,480 ( 1 % )                             ;
-;     Dedicated logic registers      ; 1,166 / 114,480 ( 1 % )                             ;
-; Total registers                    ; 1166                                                ;
+; Total logic elements               ; 2,250 / 114,480 ( 2 % )                             ;
+;     Total combinational functions  ; 1,797 / 114,480 ( 2 % )                             ;
+;     Dedicated logic registers      ; 1,217 / 114,480 ( 1 % )                             ;
+; Total registers                    ; 1217                                                ;
 ; Total pins                         ; 122 / 529 ( 23 % )                                  ;
 ; Total virtual pins                 ; 0                                                   ;
 ; Total memory bits                  ; 13,312 / 3,981,312 ( < 1 % )                        ;
@@ -65,7 +65,7 @@ on the Quartus Prime software download page.
 +-------------------+------------------------+
 ; Option            ; Setting                ;
 +-------------------+------------------------+
-; Start date & time ; 11/23/2026 22:09:52    ;
+; Start date & time ; 11/25/2026 18:23:49    ;
 ; Main task         ; Compilation            ;
 ; Revision Name     ; lab_exam_traffic_light ;
 +-------------------+------------------------+
@@ -76,7 +76,7 @@ on the Quartus Prime software download page.
 +-------------------------------------+--------------------------------------------------------------------------------------------------------------------------+------------------------+-------------------------+-----------------------------------+
 ; Assignment Name                     ; Value                                                                                                                    ; Default Value          ; Entity Name             ; Section Id                        ;
 +-------------------------------------+--------------------------------------------------------------------------------------------------------------------------+------------------------+-------------------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 194042950583358.179549339234824                                                                                          ; --                     ; --                      ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 194042950582020.179565262923074                                                                                          ; --                     ; --                      ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                                                                                                      ; --                     ; --                      ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                                                                                                      ; --                     ; --                      ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                                                                                                      ; --                     ; --                      ; eda_board_design_signal_integrity ;
@@ -132,12 +132,12 @@ on the Quartus Prime software download page.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:13     ; 1.0                     ; 769 MB              ; 00:00:32                           ;
-; Fitter               ; 00:00:10     ; 1.1                     ; 1759 MB             ; 00:00:16                           ;
-; Assembler            ; 00:00:03     ; 1.0                     ; 650 MB              ; 00:00:03                           ;
-; Timing Analyzer      ; 00:00:02     ; 1.1                     ; 876 MB              ; 00:00:02                           ;
+; Analysis & Synthesis ; 00:00:14     ; 1.0                     ; 833 MB              ; 00:00:32                           ;
+; Fitter               ; 00:00:11     ; 1.1                     ; 1765 MB             ; 00:00:15                           ;
+; Assembler            ; 00:00:03     ; 1.0                     ; 647 MB              ; 00:00:02                           ;
+; Timing Analyzer      ; 00:00:02     ; 1.1                     ; 897 MB              ; 00:00:02                           ;
 ; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 880 MB              ; 00:00:01                           ;
-; Total                ; 00:00:29     ; --                      ; --                  ; 00:00:54                           ;
+; Total                ; 00:00:31     ; --                      ; --                  ; 00:00:52                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
@@ -146,11 +146,11 @@ on the Quartus Prime software download page.
 +----------------------+------------------+--------------------------+------------+----------------+
 ; Module Name          ; Machine Hostname ; OS Name                  ; OS Version ; Processor type ;
 +----------------------+------------------+--------------------------+------------+----------------+
-; Analysis & Synthesis ; engr-tau-07L     ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
-; Fitter               ; engr-tau-07L     ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
-; Assembler            ; engr-tau-07L     ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
-; Timing Analyzer      ; engr-tau-07L     ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
-; EDA Netlist Writer   ; engr-tau-07L     ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
+; Analysis & Synthesis ; engr-elec70-08L  ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
+; Fitter               ; engr-elec70-08L  ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
+; Assembler            ; engr-elec70-08L  ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
+; Timing Analyzer      ; engr-elec70-08L  ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
+; EDA Netlist Writer   ; engr-elec70-08L  ; Red Hat Enterprise Linux ; 8          ; x86_64         ;
 +----------------------+------------------+--------------------------+------------+----------------+
 
 

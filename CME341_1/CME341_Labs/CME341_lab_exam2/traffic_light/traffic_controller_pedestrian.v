@@ -63,6 +63,11 @@ reg state_2_d;
 reg entering_state_2;
 reg staying_in_state_2;
 //--------------------------------------------------------------
+reg state_3a;
+reg state_3_da;
+reg entering_state_3a;
+reg staying_in_state_3a;
+//--------------------------------------------------------------
 reg state_3;
 reg state_3_d;
 reg entering_state_3;
@@ -103,7 +108,11 @@ reg state_6_d;
 reg entering_state_6;
 reg staying_in_state_6;
 //--------------------------------------------------------------
-
+reg state_6a;
+reg state_6_da;
+reg entering_state_6a;
+reg staying_in_state_6a;
+//--------------------------------------------------------------
 always@*
 reset = ~reset_bar;
 
@@ -123,6 +132,8 @@ always @(posedge clk or posedge reset)
         timer <= 6'd6;  // time for state 2
     else if (entering_state_3 == 1'b1)
         timer <= 6'd2;  // time for state 3
+    else if (entering_state_3a == 1'b1)
+        timer <= 6'd2;  // time for state 3
 	 else if (entering_state_4a == 1'b1)
         timer <= 6'd20;  // time for state 4a
 	 else if (entering_state_4w == 1'b1)
@@ -136,6 +147,8 @@ always @(posedge clk or posedge reset)
     else if (entering_state_5 == 1'b1)
         timer <= 6'd6;  // time for state 5
     else if (entering_state_6 == 1'b1)
+        timer <= 6'd2;  // time for state 6
+    else if (entering_state_6a == 1'b1)
         timer <= 6'd2;  // time for state 6
     else if (timer == 6'd1)
         timer <= timer; // never decrement below 1
@@ -362,6 +375,50 @@ always @*
         // not in state 2 on next posedge clk
         state_2_d = 1'b0;
 
+		  
+//----------------------------------------------------------------------------------------
+//State 3a determination
+//----------------------------------------------------------------------------------------
+		  
+		  
+
+// make the state 3a flip flop
+always @(posedge clk or negedge reset_bar)
+    if (reset_bar == 1'b0) // keys are active low
+        state_3a <= 1'b0;
+    else
+        state_3a <= state_3_da;
+
+
+// logic for entering state 3a
+always @*
+    if ((state_2 == 1'b1) && (timer == 6'd1))
+        entering_state_3a = 1'b1;
+    else
+        entering_state_3a = 1'b0;
+
+
+// logic for staying in state 3a
+always @*
+    if ((state_3a == 1'b1) && (timer != 6'd1))
+        staying_in_state_3a = 1'b1;
+    else
+        staying_in_state_3a = 1'b0;
+
+
+// make the d-input for state_3a flip-flop
+always @*
+    if (entering_state_3a == 1'b1)
+        // enter state 3a on next posedge clk
+        state_3_da = 1'b1;
+    else if (staying_in_state_3a == 1'b1)
+        // stay in state 3 on next posedge clk
+        state_3_da = 1'b1;
+    else
+        // not in state 3 on next posedge clk
+        state_3_da = 1'b0;
+
+
 
 		  
 //----------------------------------------------------------------------------------------
@@ -380,7 +437,7 @@ always @(posedge clk or negedge reset_bar)
 
 // logic for entering state 3
 always @*
-    if ((state_2 == 1'b1) && (timer == 6'd1))
+    if ((state_3a == 1'b1) && (timer == 6'd1))
         entering_state_3 = 1'b1;
     else
         entering_state_3 = 1'b0;
@@ -649,6 +706,47 @@ always @*
         // not in state 5 on next posedge clk
         state_5_d = 1'b0;
 
+//----------------------------------------------------------------------------------------
+//State 6a determination
+//----------------------------------------------------------------------------------------
+
+// make the state 6a flip flop
+always @(posedge clk or negedge reset_bar)
+    if (reset_bar == 1'b0) // keys are active low
+        state_6a <= 1'b0;
+    else
+        state_6a <= state_6_da;
+
+
+// logic for entering state 6a
+always @*
+    if ((state_5 == 1'b1) && (timer == 6'd1))
+        entering_state_6a = 1'b1;
+    else
+        entering_state_6a = 1'b0;
+
+
+// logic for staying in state 6a
+always @*
+    if ((state_6a == 1'b1) && (timer != 6'd1))
+        staying_in_state_6a = 1'b1;
+    else
+        staying_in_state_6a = 1'b0;
+
+
+// make the d-input for state_6a flip-flop
+always @*
+    if (entering_state_6a == 1'b1)
+        // enter state 6a on next posedge clk
+        state_6_da = 1'b1;
+    else if (staying_in_state_6a == 1'b1)
+        // stay in state 6a on next posedge clk
+        state_6_da = 1'b1;
+    else
+        // not in state 6a on next posedge clk
+        state_6_da = 1'b0;
+
+
 
 //----------------------------------------------------------------------------------------
 //State 6 determination
@@ -664,7 +762,7 @@ always @(posedge clk or negedge reset_bar)
 
 // logic for entering state 6
 always @*
-    if ((state_5 == 1'b1) && (timer == 6'd1))
+    if ((state_6a == 1'b1) && (timer == 6'd1))
         entering_state_6 = 1'b1;
     else
         entering_state_6 = 1'b0;
@@ -701,14 +799,14 @@ wire [6:0] flashdontwalk;
 wire [6:0] red;
 wire [6:0] amber;
 wire [6:0] green;
-
+wire [6:0] redamber;
 assign dontwalk = ~7'b1011110;
 assign walk = ~7'b0100000;
 assign red = ~7'b0000001;
 assign amber = ~7'b1000000;
 assign green = ~7'b0001000;
 assign flashdontwalk = ~(7'b1011110 & {clk,clk,clk,clk,clk,clk,clk});
-
+assign redamber = ~7'b1000001;
 
 always@*
 if (state_1w) 
@@ -769,11 +867,22 @@ WestBndWalk = dontwalk;
 East = amber;
 EastBndWalk = dontwalk;
 end
-else if (state_3)
+else if (state_3a)
 begin
 North = red;
 NorthBndWalk = dontwalk;
 South = red;
+SouthBndWalk = dontwalk;
+West = red;
+WestBndWalk = dontwalk;
+East = red;
+EastBndWalk = dontwalk;
+end
+else if (state_3)
+begin
+North = redamber;
+NorthBndWalk = dontwalk;
+South = redamber;
 SouthBndWalk = dontwalk;
 West = red;
 WestBndWalk = dontwalk;
@@ -850,8 +959,7 @@ WestBndWalk = dontwalk;
 East = red;
 EastBndWalk = dontwalk;
 end
-else if (state_6)
-begin
+else if (state_6a)
 begin
 North = red;
 NorthBndWalk = dontwalk;
@@ -862,6 +970,17 @@ WestBndWalk = dontwalk;
 East = red;
 EastBndWalk = dontwalk;
 end
+
+else if (state_6)
+begin
+North = red;
+NorthBndWalk = dontwalk;
+South = red;
+SouthBndWalk = dontwalk;
+West = redamber;
+WestBndWalk = dontwalk;
+East = redamber;
+EastBndWalk = dontwalk;
 end
 else
 begin

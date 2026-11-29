@@ -1,0 +1,28 @@
+Quartus Prime Archive log --	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock_tmp_archive.qarlog
+
+Archive:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock_tmp_archive.qar
+Date:		Wed Nov 25 17:21:42 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+	=========== Files Selected: ===========
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/db/stp1_auto_stripped.stp
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/electronic_card_lock.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/incremental_db/compiled_partitions/lab_exam_card_lock.mxc_26651.map.atm
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/incremental_db/compiled_partitions/lab_exam_card_lock.mxc_26651.map.hdbx
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock.qpf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock.qsf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock.sdc
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock.sv
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/magic_exam_card.qxp
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/output_files/stp1.stp
+/opt/intelFPGA/25.1.0/quartus/linux64/assignment_defaults.qdf
+	======= Total: 11 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
+
+
+******* Archived project restoration attempt on Wed Nov 25 17:21:44 2026
+Source archive file:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/CME341_lab_exam2/card_lock/lab_exam_card_lock_tmp_archive.qar
+Archive was extracted into	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Labs/LABEXAM2COPY/Card_lock/
+		 - successfully.

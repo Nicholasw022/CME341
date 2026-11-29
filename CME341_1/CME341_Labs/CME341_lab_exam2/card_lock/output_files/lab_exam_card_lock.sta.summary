@@ -3,207 +3,207 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1200mV 85C Model Setup 'CLOCK_27'
-Slack : 25.975
+Slack : 25.929
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Setup 'altera_reserved_tck'
-Slack : 43.617
+Slack : 44.690
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Setup 'sl_clk'
-Slack : 207.853
+Slack : 207.658
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Setup 'guest_lfsr_clk'
-Slack : 216.904
+Slack : 216.488
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Setup 'maid_lfsr_clk'
-Slack : 217.095
+Slack : 217.038
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Hold 'CLOCK_27'
-Slack : 0.329
+Slack : 0.317
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'altera_reserved_tck'
+Slack : 0.402
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Hold 'sl_clk'
 Slack : 0.402
 TNS   : 0.000
 
-Type  : Slow 1200mV 85C Model Hold 'altera_reserved_tck'
-Slack : 0.403
+Type  : Slow 1200mV 85C Model Hold 'maid_lfsr_clk'
+Slack : 0.451
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Hold 'guest_lfsr_clk'
-Slack : 0.453
-TNS   : 0.000
-
-Type  : Slow 1200mV 85C Model Hold 'maid_lfsr_clk'
-Slack : 0.454
+Slack : 0.460
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Recovery 'altera_reserved_tck'
-Slack : 94.965
+Slack : 93.671
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Removal 'altera_reserved_tck'
-Slack : 1.424
+Slack : 1.001
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLOCK_27'
-Slack : 18.135
+Slack : 18.134
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'altera_reserved_tck'
-Slack : 49.575
-TNS   : 0.000
-
-Type  : Slow 1200mV 85C Model Minimum Pulse Width 'maid_lfsr_clk'
-Slack : 110.747
-TNS   : 0.000
-
-Type  : Slow 1200mV 85C Model Minimum Pulse Width 'guest_lfsr_clk'
-Slack : 110.769
+Slack : 49.565
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'sl_clk'
-Slack : 110.778
+Slack : 110.746
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'guest_lfsr_clk'
+Slack : 110.787
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'maid_lfsr_clk'
+Slack : 110.789
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'CLOCK_27'
-Slack : 26.987
+Slack : 26.804
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'altera_reserved_tck'
-Slack : 44.158
+Slack : 45.119
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'sl_clk'
-Slack : 209.060
+Slack : 208.762
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'guest_lfsr_clk'
-Slack : 217.344
+Slack : 216.946
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'maid_lfsr_clk'
-Slack : 217.525
+Slack : 217.501
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Hold 'CLOCK_27'
-Slack : 0.339
+Slack : 0.311
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Hold 'altera_reserved_tck'
-Slack : 0.354
+Slack : 0.353
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Hold 'sl_clk'
 Slack : 0.354
 TNS   : 0.000
 
-Type  : Slow 1200mV 0C Model Hold 'guest_lfsr_clk'
-Slack : 0.416
-TNS   : 0.000
-
 Type  : Slow 1200mV 0C Model Hold 'maid_lfsr_clk'
 Slack : 0.417
 TNS   : 0.000
 
+Type  : Slow 1200mV 0C Model Hold 'guest_lfsr_clk'
+Slack : 0.423
+TNS   : 0.000
+
 Type  : Slow 1200mV 0C Model Recovery 'altera_reserved_tck'
-Slack : 95.504
+Slack : 94.132
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Removal 'altera_reserved_tck'
-Slack : 1.307
+Slack : 0.905
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLOCK_27'
-Slack : 18.152
+Slack : 18.151
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'altera_reserved_tck'
-Slack : 49.502
-TNS   : 0.000
-
-Type  : Slow 1200mV 0C Model Minimum Pulse Width 'maid_lfsr_clk'
-Slack : 110.752
-TNS   : 0.000
-
-Type  : Slow 1200mV 0C Model Minimum Pulse Width 'guest_lfsr_clk'
-Slack : 110.756
+Slack : 49.490
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'sl_clk'
-Slack : 110.771
+Slack : 110.726
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'maid_lfsr_clk'
+Slack : 110.736
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'guest_lfsr_clk'
+Slack : 110.739
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'CLOCK_27'
-Slack : 31.421
+Slack : 31.270
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'altera_reserved_tck'
-Slack : 46.914
+Slack : 47.525
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'sl_clk'
-Slack : 215.071
+Slack : 214.363
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'guest_lfsr_clk'
-Slack : 219.254
+Slack : 219.026
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'maid_lfsr_clk'
-Slack : 219.355
+Slack : 219.377
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'CLOCK_27'
-Slack : 0.133
+Slack : 0.115
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'altera_reserved_tck'
-Slack : 0.181
+Slack : 0.180
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'sl_clk'
-Slack : 0.182
+Slack : 0.181
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'maid_lfsr_clk'
-Slack : 0.199
+Slack : 0.200
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'guest_lfsr_clk'
-Slack : 0.201
+Slack : 0.205
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Recovery 'altera_reserved_tck'
-Slack : 97.271
+Slack : 96.609
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Removal 'altera_reserved_tck'
-Slack : 0.676
+Slack : 0.488
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLOCK_27'
-Slack : 17.878
+Slack : 17.879
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'altera_reserved_tck'
-Slack : 49.455
+Slack : 49.458
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'maid_lfsr_clk'
-Slack : 110.637
+Slack : 110.706
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'guest_lfsr_clk'
-Slack : 110.683
+Slack : 110.710
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'sl_clk'
-Slack : 110.776
+Slack : 110.775
 TNS   : 0.000
 
 ------------------------------------------------------------

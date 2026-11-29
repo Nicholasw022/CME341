@@ -1,12 +1,12 @@
-Fitter Status : Successful - Mon Nov 23 19:02:11 2026
+Fitter Status : Successful - Wed Nov 25 19:35:59 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
 Revision Name : lab_exam_card_lock
 Top-level Entity Name : lab_exam_card_lock
 Family : Cyclone IV E
 Device : EP4CE115F29C7
 Timing Models : Final
-Total logic elements : 3,318 / 114,480 ( 3 % )
-    Total combinational functions : 2,464 / 114,480 ( 2 % )
+Total logic elements : 3,297 / 114,480 ( 3 % )
+    Total combinational functions : 2,465 / 114,480 ( 2 % )
     Dedicated logic registers : 1,508 / 114,480 ( 1 % )
 Total registers : 1508
 Total pins : 85 / 529 ( 16 % )

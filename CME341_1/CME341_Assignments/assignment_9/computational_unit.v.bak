@@ -1,0 +1,13 @@
+module computational_unit(
+  input wire        clk, 
+  input wire        sync_reset,
+  input wire  [7:0] next_instr,
+  output wire [3:0] ir_nibble,
+  output reg [8:0] reg_en,
+  output reg [3:0] source_sel,
+  output reg y_sel,
+  output reg x_sel,
+  output reg i_sel,
+  output reg jmp,
+  output reg jmp_nz
+);
