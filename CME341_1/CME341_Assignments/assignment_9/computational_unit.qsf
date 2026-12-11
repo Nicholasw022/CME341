@@ -57,3 +57,4 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
 set_global_assignment -name VERILOG_FILE computational_unit.v
 set_global_assignment -name QIP_FILE RAM.qip
+set_global_assignment -name QIP_FILE Data_mem.qip
