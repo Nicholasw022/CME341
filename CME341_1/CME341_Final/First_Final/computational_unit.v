@@ -6,7 +6,7 @@ module computational_unit(
   input wire [8:0] reg_en, //ID
   input wire y_sel, x_sel, i_sel, //ID
   input wire [3:0] dm, i_pins,
-  output reg zero_flag, //ID
+  output reg zero_flag, 
   output reg [3:0] data_bus,
   output reg [3:0] x0, x1, y0, y1, r, m, i, o_reg,
   output reg [3:0] x, y, m_sum,
@@ -103,11 +103,11 @@ else
 r = r;
 
 //zero_flag register
-always@(posedge clk)
-if (reg_en[4] == 1'b1)
-zero_flag = alu_out_eq_0;
-else
-zero_flag = zero_flag;
+//always@(posedge clk)
+//if (reg_en[4] == 1'b1)
+//zero_flag = alu_out_eq_0;
+//else
+//zero_flag = zero_flag;
 
 //m register
 always@(posedge clk)
@@ -175,18 +175,20 @@ y = y1;
 
 
 
-//alu_out_eq_0
-always@*
+//zero_flag
+always@(posedge clk)
 if(sync_reset)
-alu_out_eq_0 = 1'b1;
-else if (r == 4'b0000)
-alu_out_eq_0 = 1'b1;
+zero_flag = 1'b1;
+else if (alu_out == 4'b0000 && reg_en[4] == 1'b1)
+zero_flag = 1'b1;
+else if (alu_out != 4'b0000 && reg_en[4] == 1'b1)
+zero_flag = 1'b0;
 else if (alu_function == 3'b000 && ir_3 == 1'b1)
-alu_out_eq_0 = zero_flag;
+zero_flag = zero_flag;
 else if (alu_function == 3'b111 && ir_3 == 1'b1)
-alu_out_eq_0 = zero_flag;
+zero_flag = zero_flag;
 else
-alu_out_eq_0 = 1'b0;
+zero_flag = zero_flag;
 
 always@*
 multxy = x*y;

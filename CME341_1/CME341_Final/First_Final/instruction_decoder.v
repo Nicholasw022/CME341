@@ -11,12 +11,38 @@ module instruction_decoder(
   output reg jmp,
   output reg jmp_nz,
   output reg [7:0] from_ID,
-  output reg [7:0] ir
+  output reg [7:0] ir,
+  output reg NOPC8, NOPCF, NOPD8, NOPDF
 );
 
 
 always@*
-from_ID = 8'H00;
+from_ID = reg_en;
+
+//Defining the NOOP instructions
+always @ *
+if (ir == 8'hC8)
+	NOPC8 = 1'b1;
+else
+	NOPC8 = 1'b0;
+
+always @ *	
+if (ir == 8'hCF)
+	NOPCF = 1'b1;
+else
+	NOPCF = 1'b0;
+
+always @ *
+if (ir == 8'hD8)
+	NOPD8 = 1'b1;
+else
+	NOPD8 = 1'b0;
+	
+always @ *
+if (ir == 8'hDF)
+	NOPDF = 1'b1;
+else
+	NOPDF = 1'b0;
 
 always@(posedge clk)
 ir = next_instr;

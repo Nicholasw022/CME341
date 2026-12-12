@@ -11,7 +11,7 @@ module program_sequencer(
 );
 
 always@*
-from_PS = 8'H00;
+from_PS = pc;
 
 always@(posedge clk)
 pc = pm_addr;
@@ -25,7 +25,7 @@ else if (jmp)
 else if (jmp_nz)
 	if (dont_jump == 1'b0)
 		pm_addr = {jmp_addr, 4'H0};
-	else if (dont_jump == 1'b1 && pc < 8'HFF)
+	else if (dont_jump == 1'b1 && pc < 8'HFF) // don't jump if alu_eq_0 = 1'b1;
 		pm_addr = pc + 8'H01;
 	else
 		pm_addr = 8'H00;
