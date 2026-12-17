@@ -1,0 +1,29 @@
+Quartus Prime Archive log --	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam_tmp_archive.qarlog
+
+Archive:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam_tmp_archive.qar
+Date:		Sat Dec 12 15:10:48 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+	=========== Files Selected: ===========
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/Data_mem.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/computational_unit.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam.qpf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam.qsf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam.sdc
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam_test_bench.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_program_preamble.hex
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/instruction_decoder.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/micro.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/program_memory.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/program_sequencer.v
+/opt/intelFPGA/25.1.0/quartus/linux64/assignment_defaults.qdf
+	======= Total: 12 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
+
+
+******* Archived project restoration attempt on Sat Dec 12 15:10:50 2026
+Source archive file:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/First_Final/final_exam_tmp_archive.qar
+Archive was extracted into	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/
+		 - successfully.

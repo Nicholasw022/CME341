@@ -1,0 +1,9 @@
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/simulation/questa/final_exam_test_bench.v {1 {vlog -work work -vopt -stats=none /home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/simulation/questa/final_exam_test_bench.v
+Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+** Note: (vlog-220) '/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/simulation/questa/final_exam_test_bench.mpf' is used as the ini file.
+-- Compiling module final_exam_testbench
+
+Top level modules:
+	final_exam_testbench
+
+} {} {}}

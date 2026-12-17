@@ -1,0 +1,73 @@
+Quartus Prime Archive log --	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_exam_tmp_archive.qarlog
+
+Archive:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_exam_tmp_archive.qar
+Date:		Wed Dec 16 13:41:01 2026
+Quartus Prime		25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+
+	=========== Files Selected: ===========
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/Data_mem.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/assignment_defaults.qdf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unit.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ1.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ10.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ11.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ12.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ13.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ14.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ15.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ2.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ3.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ4.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ5.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ6.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ7.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ8.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/computational_unitQ9.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_exam.qpf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_exam.qsf
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_exam.sdc
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_program_preamble.hex
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoder.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ1.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ10.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ11.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ12.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ13.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ14.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ15.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ2.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ3.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ4.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ5.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ6.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ7.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ8.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/instruction_decoderQ9.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/micro.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_memory.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencer.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ1.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ10.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ11.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ12.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ13.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ14.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ15.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ2.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ3.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ4.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ5.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ6.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ7.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ8.v
+/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/program_sequencerQ9.v
+	======= Total: 56 files to archive =======
+
+	================ Status: ===============
+All files archived successfully.
+
+
+******* Archived project restoration attempt on Wed Dec 16 13:41:04 2026
+Source archive file:	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_template/final_exam_tmp_archive.qar
+Archive was extracted into	/home/.engr-ece/nyk438/CME341/CME341_1/CME341_Final/Final_exam_2023/
+		 - successfully.

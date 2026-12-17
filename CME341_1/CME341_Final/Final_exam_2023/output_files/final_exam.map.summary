@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Wed Dec 16 21:20:02 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Standard Edition
+Revision Name : final_exam
+Top-level Entity Name : micro
+Family : Cyclone IV E
+Total logic elements : 233
+    Total combinational functions : 204
+    Dedicated logic registers : 50
+Total registers : 50
+Total pins : 113
+Total virtual pins : 0
+Total memory bits : 2,112
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

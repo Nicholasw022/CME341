@@ -1,0 +1,6 @@
+
+State Machine - |micro|program_sequencerQ6:prog_sequencer|reset_counter
+Name reset_counter.000 reset_counter.010 reset_counter.001 
+reset_counter.000 0 0 0 
+reset_counter.001 1 0 1 
+reset_counter.010 1 1 0 
